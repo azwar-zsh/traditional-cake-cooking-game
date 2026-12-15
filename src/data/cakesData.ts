@@ -1,4 +1,4 @@
-export type MiniGameType =
+﻿export type MiniGameType =
   | 'MULTI_CHOICE'
   | 'DRAG_DROP'
   | 'STIRRING'
@@ -82,13 +82,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'roti-jala',
     name: 'Roti Jala & Kuah Kari Ayam',
     region: 'Aceh & Sumatera Utara',
-    yieldText: '±12–15 lembar roti jala & 1 mangkuk kari',
+    yieldText: 'Â±12â€“15 lembar roti jala & 1 mangkuk kari',
     difficulty: 'Sedang',
     timeLimitSeconds: 150,
     shortDesc: 'Roti tipis berbentuk jaring lentur berwarna kuning kunyit yang disajikan hangat bersama kuah kari ayam kaya rempah Nusantara.',
     accentColor: '#D97706',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.34__2__fb328f54.jpeg',
+    referenceDocImage: '/assets/cakes/roti-jala.svg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Roti Jala (Bahan 1 & 2)',
@@ -195,13 +195,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'timpan-aceh',
     name: 'Timpan Aceh Isi Srikaya',
     region: 'Aceh & Sumatera Utara',
-    yieldText: '±15–18 bungkus daun pisang',
+    yieldText: 'Â±15â€“18 bungkus daun pisang',
     difficulty: 'Mahir',
     timeLimitSeconds: 160,
     shortDesc: 'Kue basah tradisional kebanggaan Aceh berbahan puree labu kuning dan tepung ketan dengan isian selai srikaya pandan beraroma jintan.',
     accentColor: '#15803D',
     bgTint: '#DCFCE7',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__3__da33c32d.jpeg',
+    referenceDocImage: '/assets/cakes/timpan-aceh.svg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Kulit Timpan (Bahan A & B)',
@@ -307,13 +307,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'kue-rangi',
     name: 'Kue Rangi Saus Gula Merah',
     region: 'Jawa Barat & DKI Jakarta',
-    yieldText: '±15–20 kue kecil',
+    yieldText: 'Â±15â€“20 kue kecil',
     difficulty: 'Mudah',
     timeLimitSeconds: 135,
     shortDesc: 'Kue tradisional khas Betawi berbahan kelapa parut agak muda dan tepung sagu/tapioka yang dipanggang di cetakan khusus, disiram saus gula merah kental.',
     accentColor: '#92400E',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.32_a609b029.jpeg',
+    referenceDocImage: '/assets/cakes/kue-rangi.svg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Adonan Rangi',
@@ -418,13 +418,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'bandros-keju',
     name: 'Bandros Topping Keju',
     region: 'Jawa Barat (Priangan)',
-    yieldText: '±12–16 buah kecil',
+    yieldText: 'Â±12â€“16 buah kecil',
     difficulty: 'Mudah',
     timeLimitSeconds: 140,
     shortDesc: 'Kue tradisional khas Sunda berbahan tepung beras, kelapa parut muda, dan santan encer yang dimasak dalam cetakan cekung beroles margarin dengan taburan keju.',
     accentColor: '#D97706',
     bgTint: '#FEF9C3',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33_76f1e2a0.jpeg',
+    referenceDocImage: '/assets/cakes/bandros-keju.svg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Adonan Bandros',
@@ -529,13 +529,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'baytat-bengkulu',
     name: 'Baytat Bengkulu',
     region: 'Bengkulu & Sumatera Bagian Selatan',
-    yieldText: '1 loyang 20×20 cm (±16 potong)',
+    yieldText: '1 loyang 20Ã—20 cm (Â±16 potong)',
     difficulty: 'Mahir',
     timeLimitSeconds: 165,
     shortDesc: 'Kue tart tradisional bangsawan Bengkulu berselimut selai nanas kayu manis dengan hiasan anyaman pita adonan bersantan yang dipanggang keemasan.',
     accentColor: '#B45309',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__1__469fbe9a.jpeg',
+    referenceDocImage: '/assets/cakes/baytat-bengkulu.svg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Dough Baytat',
@@ -558,9 +558,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     procedureSummary: [
       'Masak nanas halus tanpa air bersama garam, kayu manis, dan daun pandan hingga air menyusut. Tambahkan gula, masak hingga kuning kecokelatan & kental.',
       'Kocok kuning telur dan gula dengan whisker sampai putih. Masukkan margarin, garam, baking soda, dan vanili, kocok sampai kaku.',
-      'Tambahkan santan kental sambil diaduk, lalu masukkan tepung terigu dengan spatula hingga bertekstur kaku lembut seperti kue kering. Diamkan 40–60 menit.',
+      'Tambahkan santan kental sambil diaduk, lalu masukkan tepung terigu dengan spatula hingga bertekstur kaku lembut seperti kue kering. Diamkan 40â€“60 menit.',
       'Tekan 2/3 adonan di loyang beralas kertas roti, tusuk-tusuk dengan garpu, ratakan selai nanas, dan tutup dengan hiasan pita/anyaman dari sisa adonan.',
-      'Panggang suhu 160°C selama 30 menit, keluarkan dan oles kuning telur, lalu panggang lagi 160°C selama 20–30 menit hingga matang keemasan.'
+      'Panggang suhu 160Â°C selama 30 menit, keluarkan dan oles kuning telur, lalu panggang lagi 160Â°C selama 20â€“30 menit hingga matang keemasan.'
     ],
     successIndicator: 'Permukaan keemasan, bentuk kokoh, tekstur empuk-remah, selai nanas tersebar rata dan tidak terlalu basah.',
     practicalTip: 'Jika adonan terlalu lembek, dinginkan 15 menit. Jangan menambah tepung berlebihan karena membuat kue keras. Tusuk dasar adonan dengan garpu agar tidak menggelembung.',
@@ -611,20 +611,20 @@ export const CAKES_DATA: CakeRecipe[] = [
         title: 'Tahap 4: Urutkan Pembentukan & Pemanggangan Bertahap',
         type: 'SEQUENCING',
         instruction: 'Susun langkah pembentukan adonan Baytat di loyang hingga pemanggangan dua tahap!',
-        chefTip: 'Adonan wajib didiamkan 40–60 menit, ditusuk garpu, dan dipanggang 2 tahap dengan olesan kuning telur di tengah.',
+        chefTip: 'Adonan wajib didiamkan 40â€“60 menit, ditusuk garpu, dan dipanggang 2 tahap dengan olesan kuning telur di tengah.',
         vesselType: 'oven',
         sequenceItems: [
           { id: 's1', text: 'Diamkan adonan dough yang sudah kalis selama 40 menit s.d. 1 jam dalam wadah tertutup.', correctOrder: 1 },
           { id: 's2', text: 'Tekan 2/3 adonan sebagai dasar di loyang beralas kertas roti, lalu tusuk-tusuk permukaannya dengan garpu.', correctOrder: 2 },
           { id: 's3', text: 'Ratakan selai nanas di atasnya, lalu tutup dengan sisa adonan yang dibentuk pita/anyaman keranjang.', correctOrder: 3 },
-          { id: 's4', text: 'Panggang 160°C selama 30 menit, keluarkan untuk dioles kuning telur, lalu panggang lagi 20–30 menit hingga keemasan.', correctOrder: 4 }
+          { id: 's4', text: 'Panggang 160Â°C selama 30 menit, keluarkan untuk dioles kuning telur, lalu panggang lagi 20â€“30 menit hingga keemasan.', correctOrder: 4 }
         ]
       },
       {
         id: 'bb-5',
-        title: 'Tahap 5: Panggang Suhu 160°C Hingga Keemasan',
+        title: 'Tahap 5: Panggang Suhu 160Â°C Hingga Keemasan',
         type: 'TIMING_TAP',
-        instruction: 'Pantau suhu oven 160°C! Tekan "KELUARKAN LOYANG BAYTAT" tepat di Zona Hijau saat permukaan kuning keemasan!',
+        instruction: 'Pantau suhu oven 160Â°C! Tekan "KELUARKAN LOYANG BAYTAT" tepat di Zona Hijau saat permukaan kuning keemasan!',
         chefTip: 'Keluarkan loyang tepat waktu agar tekstur Baytat empuk-remah dan selai nanas tidak gosong.',
         vesselType: 'oven',
         timingActionLabel: 'KELUARKAN BAYTAT DARI OVEN!',
@@ -639,13 +639,13 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'kue-jongkong',
     name: 'Kue Jongkong Lapis Gula Merah',
     region: 'Bangka Belitung & Sumatera',
-    yieldText: '±10 cup kecil',
+    yieldText: 'Â±10 cup kecil',
     difficulty: 'Sedang',
     timeLimitSeconds: 150,
     shortDesc: 'Puding bubur sumsum tradisional tiga lapis dalam cup: lapisan hijau pandan yang lembut silky, lapisan putih santan gurih, dan saus gula aren murni.',
     accentColor: '#047857',
     bgTint: '#D1FAE5',
-    referenceDocImage: '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__2__32d51cd7.jpeg',
+    referenceDocImage: '/assets/cakes/kue-jongkong.svg',
     ingredientGroups: [
       {
         groupTitle: 'Saus Gula Merah & Lapisan Hijau Pandan',
@@ -745,3 +745,4 @@ export const CAKES_DATA: CakeRecipe[] = [
     ]
   }
 ];
+
