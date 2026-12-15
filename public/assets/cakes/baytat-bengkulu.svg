@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FED7AA"/>
+    </linearGradient>
+    <linearGradient id="crustTop" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#78350F" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="240" cy="305" rx="185" ry="26" fill="#92400E" opacity="0.15"/>
+  <!-- tray -->
+  <ellipse cx="240" cy="265" rx="195" ry="50" fill="#B45309" filter="url(#shadow)"/>
+  <ellipse cx="240" cy="258" rx="185" ry="44" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <!-- tart body -->
+  <g transform="translate(110,110)" filter="url(#shadow)">
+    <!-- side depth -->
+    <path d="M20 110 L130 165 L240 110 L240 135 L130 190 L20 135 Z" fill="#B45309" stroke="#78350F" stroke-width="2.5"/>
+    <!-- top surface -->
+    <path d="M20 110 L130 55 L240 110 L130 165 Z" fill="url(#crustTop)" stroke="#92400E" stroke-width="3"/>
+    <!-- pineapple jam layer visible at edge -->
+    <path d="M28 112 L130 162 L232 112 L232 122 L130 172 L28 122 Z" fill="#C2410C" opacity="0.35"/>
+    <!-- lattice -->
+    <g stroke-linecap="round">
+      <path d="M60 92 L190 140" stroke="#FEF08A" stroke-width="10"/>
+      <path d="M85 80 L210 128" stroke="#FDE047" stroke-width="10"/>
+      <path d="M40 104 L170 152" stroke="#FEF08A" stroke-width="10"/>
+      <path d="M200 92 L70 140" stroke="#FACC15" stroke-width="10"/>
+      <path d="M175 80 L50 128" stroke="#FDE047" stroke-width="10"/>
+      <path d="M220 104 L90 152" stroke="#FACC15" stroke-width="10"/>
+    </g>
+    <!-- lattice highlight -->
+    <g stroke-linecap="round" opacity="0.6">
+      <path d="M60 90 L190 138" stroke="#FFFBEB" stroke-width="3"/>
+      <path d="M200 90 L70 138" stroke="#FFFBEB" stroke-width="3"/>
+    </g>
+    <!-- jam peeking through -->
+    <path d="M108 98 L130 88 L152 98 L130 108 Z" fill="#EA580C"/>
+    <path d="M70 118 L92 108 L114 118 L92 128 Z" fill="#EA580C"/>
+    <path d="M146 118 L168 108 L190 118 L168 128 Z" fill="#EA580C"/>
+  </g>
+  <!-- pineapple hint -->
+  <g transform="translate(365,75)">
+    <ellipse cx="30" cy="52" rx="28" ry="34" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+    <path d="M10 35 L50 35 M10 52 L50 52 M10 69 L50 69 M20 20 L20 84 M30 18 L30 86 M40 20 L40 84" stroke="#D97706" stroke-width="1.5" opacity="0.6"/>
+    <path d="M18 18 L30 0 L42 18" fill="#22C55E" stroke="#15803D" stroke-width="1.5"/>
+  </g>
+  <text x="240" y="338" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#92400E" text-anchor="middle">Baytat Bengkulu</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0FDF4"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#14532D" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="240" cy="300" rx="185" ry="26" fill="#166534" opacity="0.15"/>
+  <!-- plate -->
+  <ellipse cx="240" cy="258" rx="185" ry="50" fill="#E7D3A8" filter="url(#shadow)"/>
+  <ellipse cx="240" cy="252" rx="175" ry="44" fill="#FFFBEB" stroke="#D6C1A0" stroke-width="3"/>
+  <!-- wrapped timpan -->
+  <g transform="translate(70,175) rotate(-6)" filter="url(#shadow)">
+    <rect x="0" y="10" width="170" height="62" rx="18" fill="url(#leaf)" stroke="#14532D" stroke-width="2.5"/>
+    <path d="M20 10 L40 72 M55 10 L75 72 M90 10 L110 72 M125 10 L145 72" stroke="#14532D" stroke-width="2.5" opacity="0.55"/>
+    <rect x="68" y="10" width="34" height="62" fill="#86EFAC" opacity="0.35"/>
+    <path d="M10 41 H160" stroke="#BBF7D0" stroke-width="2" opacity="0.5"/>
+  </g>
+  <!-- opened timpan -->
+  <g transform="translate(170,195) rotate(4)" filter="url(#shadow)">
+    <ellipse cx="110" cy="45" rx="125" ry="38" fill="#4ADE80" stroke="#15803D" stroke-width="2.5"/>
+    <path d="M15 45 Q110 15 205 45 Q110 75 15 45Z" fill="#22C55E" opacity="0.5"/>
+    <!-- pumpkin dough -->
+    <rect x="35" y="18" width="145" height="50" rx="25" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+    <path d="M55 30 H160" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+    <path d="M60 48 H140" stroke="#D97706" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+    <!-- srikaya filling cross section -->
+    <ellipse cx="182" cy="43" rx="24" ry="26" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+    <ellipse cx="182" cy="43" rx="14" ry="16" fill="#65A30D"/>
+    <ellipse cx="182" cy="43" rx="7" ry="9" fill="#84CC16"/>
+  </g>
+  <!-- small garnish -->
+  <g transform="translate(350,120)">
+    <path d="M20 60 C10 30 30 10 55 15 C75 25 70 55 45 65 Z" fill="#22C55E" stroke="#166534" stroke-width="2"/>
+    <path d="M22 56 L52 20" stroke="#DCFCE7" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <text x="240" y="338" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#166534" text-anchor="middle">Timpan Aceh Isi Srikaya</text>
+</svg>

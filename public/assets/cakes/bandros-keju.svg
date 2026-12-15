@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#78350F" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="240" cy="300" rx="185" ry="26" fill="#92400E" opacity="0.14"/>
+  <!-- plate -->
+  <ellipse cx="240" cy="255" rx="188" ry="50" fill="#DCC9A8" filter="url(#shadow)"/>
+  <ellipse cx="240" cy="249" rx="178" ry="44" fill="#FFFFFF" stroke="#E7D5B8" stroke-width="3"/>
+  <!-- bandros pieces -->
+  <g filter="url(#shadow)">
+    <!-- piece 1 -->
+    <g transform="translate(70,155)">
+      <path d="M10 35 C15 95 155 95 160 35 Z" fill="url(#crust)" stroke="#92400E" stroke-width="3"/>
+      <ellipse cx="85" cy="35" rx="74" ry="18" fill="#FFFDF5" stroke="#D6A04A" stroke-width="2"/>
+      <ellipse cx="85" cy="35" rx="58" ry="11" fill="#FEF9C3"/>
+      <!-- cheese shreds -->
+      <path d="M30 32 Q45 12 60 32 Q75 10 90 32 Q105 14 120 32 Q132 18 142 34" stroke="#FACC15" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M38 26 Q55 8 72 26 Q90 6 108 26 Q122 12 134 28" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M50 90 C70 98 100 98 120 90" stroke="#92400E" stroke-width="3" fill="none" opacity="0.4"/>
+    </g>
+    <!-- piece 2 -->
+    <g transform="translate(240,175)">
+      <path d="M10 35 C15 90 145 90 150 35 Z" fill="url(#crust)" stroke="#92400E" stroke-width="3"/>
+      <ellipse cx="80" cy="35" rx="69" ry="17" fill="#FFFDF5" stroke="#D6A04A" stroke-width="2"/>
+      <ellipse cx="80" cy="35" rx="54" ry="10" fill="#FEF9C3"/>
+      <path d="M28 32 Q42 14 58 32 Q72 12 88 32 Q102 16 116 32 Q126 20 136 34" stroke="#FACC15" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M36 26 Q52 10 68 26 Q84 8 100 26 Q114 14 126 28" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+  </g>
+  <!-- grated cheese pile -->
+  <g transform="translate(340,95)">
+    <ellipse cx="40" cy="48" rx="42" ry="16" fill="#FEF08A" opacity="0.5"/>
+    <path d="M10 45 L30 20 L40 45 L55 18 L70 45" fill="#FACC15" stroke="#EAB308" stroke-width="1.5"/>
+  </g>
+  <text x="240" y="338" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#B45309" text-anchor="middle">Bandros Topping Keju</text>
+</svg>

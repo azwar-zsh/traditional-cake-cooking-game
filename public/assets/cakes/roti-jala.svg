@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <radialGradient id="curry" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#C2410C"/>
+    </radialGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#78350F" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="240" cy="300" rx="190" ry="28" fill="#92400E" opacity="0.18"/>
+  <!-- plate -->
+  <ellipse cx="235" cy="255" rx="185" ry="52" fill="#D6A76A" filter="url(#shadow)"/>
+  <ellipse cx="235" cy="248" rx="175" ry="46" fill="#FFF7ED" stroke="#E7C9A5" stroke-width="3"/>
+  <ellipse cx="235" cy="248" rx="150" ry="36" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
+  <!-- banana leaf -->
+  <path d="M95 248 Q235 210 375 248 Q235 286 95 248Z" fill="#22C55E" opacity="0.35"/>
+  <!-- roti jala rolls -->
+  <g filter="url(#shadow)">
+    <g transform="translate(90,195) rotate(-8)">
+      <rect x="0" y="0" width="120" height="46" rx="23" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+      <path d="M10 8 L110 38 M10 38 L110 8 M30 4 L50 42 M50 4 L30 42 M70 4 L90 42 M90 4 L70 42" stroke="#D97706" stroke-width="2" opacity="0.7"/>
+      <path d="M12 14 C40 10 80 10 108 14" stroke="#FEF9C3" stroke-width="3" fill="none"/>
+    </g>
+    <g transform="translate(150,210) rotate(-5)">
+      <rect x="0" y="0" width="120" height="46" rx="23" fill="#FACC15" stroke="#CA8A04" stroke-width="2.5"/>
+      <path d="M10 8 L110 38 M10 38 L110 8 M30 4 L50 42 M50 4 L30 42 M70 4 L90 42 M90 4 L70 42" stroke="#D97706" stroke-width="2" opacity="0.7"/>
+      <path d="M12 14 C40 10 80 10 108 14" stroke="#FEF9C3" stroke-width="3" fill="none"/>
+    </g>
+    <g transform="translate(210,195) rotate(-10)">
+      <rect x="0" y="0" width="115" height="44" rx="22" fill="#FDE047" stroke="#CA8A04" stroke-width="2.5"/>
+      <path d="M10 8 L105 36 M10 36 L105 8 M28 4 L48 40 M48 4 L28 40 M66 4 L86 40 M86 4 L66 40" stroke="#D97706" stroke-width="2" opacity="0.7"/>
+      <path d="M12 13 C40 9 75 9 103 13" stroke="#FEF9C3" stroke-width="3" fill="none"/>
+    </g>
+  </g>
+  <!-- curry bowl -->
+  <g transform="translate(300,95)" filter="url(#shadow)">
+    <ellipse cx="70" cy="110" rx="72" ry="18" fill="#78350F"/>
+    <path d="M0 58 C0 108 140 108 140 58 Z" fill="#92400E"/>
+    <ellipse cx="70" cy="58" rx="70" ry="22" fill="#B45309"/>
+    <ellipse cx="70" cy="58" rx="62" ry="17" fill="url(#curry)"/>
+    <!-- curry chunks -->
+    <ellipse cx="50" cy="56" rx="14" ry="8" fill="#FDE68A"/>
+    <ellipse cx="85" cy="62" rx="12" ry="7" fill="#FCD34D"/>
+    <ellipse cx="68" cy="50" rx="8" ry="5" fill="#F59E0B"/>
+    <circle cx="38" cy="64" r="4" fill="#16A34A"/>
+    <circle cx="100" cy="52" r="3.5" fill="#16A34A"/>
+    <path d="M58 40 C56 32 60 28 58 22" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <path d="M82 44 C84 36 80 30 84 24" stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <text x="240" y="338" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#92400E" text-anchor="middle">Roti Jala &amp; Kari Ayam</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <linearGradient id="gula" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A16207"/>
+      <stop offset="100%" stop-color="#451A03"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#78350F" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <rect width="480" height="360" rx="28" fill="url(#bg)"/>
+  <ellipse cx="240" cy="302" rx="185" ry="26" fill="#78350F" opacity="0.15"/>
+  <!-- woven plate -->
+  <ellipse cx="240" cy="258" rx="188" ry="52" fill="#A16207" filter="url(#shadow)"/>
+  <ellipse cx="240" cy="252" rx="178" ry="46" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <ellipse cx="240" cy="252" rx="150" ry="36" fill="#DCFCE7" stroke="#86EFAC" stroke-width="2"/>
+  <!-- kue rangi pieces -->
+  <g filter="url(#shadow)">
+    <g transform="translate(95,165)">
+      <path d="M10 35 H150 C150 95 10 95 10 35 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/>
+      <path d="M20 40 H140" stroke="#FDE68A" stroke-width="6" opacity="0.8"/>
+      <path d="M25 78 C50 92 110 92 135 78" stroke="#92400E" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- coconut texture -->
+      <circle cx="45" cy="58" r="2.5" fill="#E5E7EB"/><circle cx="70" cy="65" r="2" fill="#E5E7EB"/>
+      <circle cx="95" cy="56" r="2.5" fill="#E5E7EB"/><circle cx="118" cy="64" r="2" fill="#E5E7EB"/>
+      <!-- gula merah sauce drip -->
+      <path d="M10 35 Q40 18 80 34 T150 35 C140 52 110 46 85 54 C55 62 25 50 10 35 Z" fill="url(#gula)"/>
+      <path d="M80 52 C82 68 76 78 80 92" stroke="#78350F" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M35 40 Q70 30 120 38" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    </g>
+    <g transform="translate(225,185)">
+      <path d="M10 35 H150 C150 95 10 95 10 35 Z" fill="#FFFDF5" stroke="#D97706" stroke-width="3"/>
+      <path d="M25 78 C50 92 110 92 135 78" stroke="#92400E" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="50" cy="58" r="2.5" fill="#E5E7EB"/><circle cx="80" cy="66" r="2" fill="#E5E7EB"/>
+      <circle cx="110" cy="58" r="2.5" fill="#E5E7EB"/>
+      <path d="M10 35 Q40 20 80 34 T150 35 C140 50 110 46 85 54 C55 60 25 50 10 35 Z" fill="url(#gula)"/>
+      <path d="M105 50 C108 66 100 76 104 90" stroke="#78350F" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M35 40 Q70 32 120 38" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    </g>
+  </g>
+  <!-- small sauce bowl hint -->
+  <g transform="translate(320,95)">
+    <ellipse cx="45" cy="58" rx="45" ry="12" fill="#78350F"/>
+    <path d="M2 35 C2 58 88 58 88 35 Z" fill="#92400E"/>
+    <ellipse cx="45" cy="35" rx="43" ry="14" fill="url(#gula)"/>
+  </g>
+  <text x="240" y="338" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#92400E" text-anchor="middle">Kue Rangi Saus Gula Merah</text>
+</svg>
