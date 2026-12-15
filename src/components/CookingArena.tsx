@@ -92,13 +92,28 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
   const currentStage: CookingStage = cake.stages[currentStageIdx];
 
-  // Deterministic shuffle for sequence items per stage
-  const shuffledSequenceItems = useMemo(() => {
-    if (!currentStage.sequenceItems) return [];
-    const copy = [...currentStage.sequenceItems];
-    // Deterministic swap so order isn't already 1-2-3-4
-    return [copy[2], copy[0], copy[3], copy[1]].filter(Boolean);
-  }, [currentStage]);
+  function shuffle<T>(arr: T[]): T[] {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Acak urutan bahan/langkah tiap tahap
+  const shuffledChoices = useMemo(
+    () => (currentStage.choices ? shuffle(currentStage.choices) : []),
+    [currentStageIdx, cake.id]
+  );
+  const shuffledDragItems = useMemo(
+    () => (currentStage.dragItems ? shuffle(currentStage.dragItems) : []),
+    [currentStageIdx, cake.id]
+  );
+  const shuffledSequenceItems = useMemo(
+    () => (currentStage.sequenceItems ? shuffle(currentStage.sequenceItems) : []),
+    [currentStageIdx, cake.id]
+  );
 
   // Global countdown timer
   useEffect(() => {
@@ -244,12 +259,12 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
   const handleVerifyMultiChoice = () => {
     if (stageCompleted || !currentStage.choices) return;
-    const requiredCount = currentStage.requiredSelectCount || 4;
+    const requiredCount = currentStage.requiredSelectCount || currentStage.choices.length;
     if (selectedChoices.length !== requiredCount) {
       triggerMistake(
         'material',
         2,
-        `Ups! Pilih tepat ${requiredCount} bahan yang sesuai resep (-2 poin).`
+        `Ups! Masukkan semua ${requiredCount} bahan resep dulu (-2 poin).`
       );
       return;
     }
@@ -259,7 +274,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     });
 
     if (allCorrect) {
-      triggerStageSuccess('Hebat! Langkah kamu tepat! Semua takaran bahan akurat.');
+      triggerStageSuccess('Hebat! Semua bahan resep sudah masuk lengkap dan tepat.');
     } else {
       triggerMistake(
         'material',
@@ -605,11 +620,11 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3E8D6]">
             <div>
               <div className="text-xs font-semibold text-[#D97706]">
-                {currentStage.type === 'MULTI_CHOICE' && 'Mekanisme 1 · Seleksi Takaran Bahan Baku'}
-                {currentStage.type === 'DRAG_DROP' && 'Mekanisme 2 · Drag & Drop Bahan ke Wadah'}
-                {currentStage.type === 'STIRRING' && 'Mekanisme 3 · Speed Gauge & Mengaduk Adonan'}
-                {currentStage.type === 'TIMING_TAP' && 'Mekanisme 4 · Timing Bar Kematangan Kue'}
-                {currentStage.type === 'SEQUENCING' && 'Mekanisme 5 · Mengurutkan Prosedur Praktikum'}
+                {currentStage.type === 'MULTI_CHOICE' && 'Mekanisme 1 · Masukkan Semua Bahan Resep'}
+                {currentStage.type === 'DRAG_DROP' && 'Mekanisme 2 · Masukkan Semua Bahan ke Wadah'}
+                {currentStage.type === 'STIRRING' && 'Mekanisme 3 · Aduk Adonan (Speed Gauge)'}
+                {currentStage.type === 'TIMING_TAP' && 'Mekanisme 4 · Timing Matang Seperti Asli'}
+                {currentStage.type === 'SEQUENCING' && 'Mekanisme 5 · Urutkan Prosedur Masak'}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-[#3E2723] mt-0.5">
                 {currentStage.title}
@@ -629,7 +644,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
           {currentStage.type === 'MULTI_CHOICE' && currentStage.choices && (
             <div className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {currentStage.choices.map((choice) => {
+                {shuffledChoices.map((choice) => {
                   const isSelected = selectedChoices.includes(choice.id);
                   return (
                     <button
@@ -671,7 +686,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <span className="text-xs font-semibold text-[#6D4C41] font-mono-tabular">
-                  Terpilih: {selectedChoices.length} / {currentStage.requiredSelectCount || 4} bahan
+                  Dimasukkan: {selectedChoices.length} / {currentStage.requiredSelectCount || currentStage.choices.length} bahan
                 </span>
                 <button
                   type="button"
@@ -679,7 +694,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                   disabled={stageCompleted}
                   className="px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] disabled:opacity-50 text-white font-bold text-sm transition-colors cursor-pointer"
                 >
-                  Periksa Takaran Bahan
+                  Masukkan Semua Bahan
                 </button>
               </div>
             </div>
@@ -695,7 +710,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                 <div className="text-xs font-bold text-[#6D4C41] mb-1">
                   Meja Bahan (Seret ke wadah atau Klik/Ketuk untuk memasukkan):
                 </div>
-                {currentStage.dragItems.map((item) => {
+                {shuffledDragItems.map((item) => {
                   const isAdded = droppedItemIds.includes(item.id);
                   return (
                     <div
@@ -1045,6 +1060,12 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                 Tutup Resep
               </button>
             </div>
+
+            <img
+              src={cake.referenceDocImage}
+              alt={cake.name}
+              className="w-full max-h-72 object-cover rounded-2xl border border-[#E6D5B8] bg-[#FFF9ED]"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {cake.ingredientGroups.map((grp, i) => (

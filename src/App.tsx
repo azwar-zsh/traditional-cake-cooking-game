@@ -907,9 +907,9 @@ export default function App() {
               </div>
               <div className="p-3.5 rounded-xl bg-[#FFF9ED] border border-[#E6D5B8]">
                 <span className="font-bold text-[#78350F]">2. Selesaikan 5 Mini-Game Interaktif:</span>{' '}
-                Tiap kue memiliki tahapan unik: memilih takaran bahan baku, menyeret (Drag & Drop)
-                bahan ke panci/mangkuk, mengaduk adonan dengan meteran kecepatan (Speed Gauge),
-                menekan tombol tepat di Zona Hijau (Timing Bar), dan menyusun urutan prosedur kerja.
+                Tiap kue punya tahapan unik: masukkan semua bahan resep (tampil acak) ke wadah,
+                aduk adonan dengan meteran kecepatan, masak dengan timing zona hijau seperti asli,
+                lalu susun urutan prosedur kerja.
               </div>
               <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#10B981]/40">
                 <span className="font-bold text-[#065F46]">3. Sistem Penilaian (Skor 0–100):</span>
@@ -951,6 +951,12 @@ export default function App() {
                 Tutup
               </button>
             </div>
+
+            <img
+              src={previewRecipeCake.referenceDocImage}
+              alt={previewRecipeCake.name}
+              className="w-full max-h-72 object-cover rounded-2xl border border-[#E6D5B8] bg-[#FFF9ED]"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {previewRecipeCake.ingredientGroups.map((grp, i) => (

@@ -1,179 +1,28 @@
 import React from 'react';
 
+const CAKE_IMAGES: Record<string, string> = {
+  'roti-jala': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.34__2__fb328f54.jpeg',
+  'timpan-aceh': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__3__da33c32d.jpeg',
+  'kue-rangi': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.32_a609b029.jpeg',
+  'bandros-keju': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33_76f1e2a0.jpeg',
+  'baytat-bengkulu': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__1__469fbe9a.jpeg',
+  'kue-jongkong': '/assets/aistudio/WhatsApp_Image_2026-11-19_at_23.20.33__2__32d51cd7.jpeg',
+};
+
 export const CakeIllustration: React.FC<{ cakeId: string; className?: string }> = ({
   cakeId,
   className = 'w-40 h-32',
 }) => {
-  switch (cakeId) {
-    case 'roti-jala':
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Wooden Tray */}
-          <ellipse cx="120" cy="128" rx="102" ry="30" fill="#8D4E2A" />
-          <ellipse cx="120" cy="123" rx="96" ry="26" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.5" />
-          {/* Banana leaf base */}
-          <ellipse cx="115" cy="123" rx="82" ry="20" fill="#15803D" />
-          {/* Rolled Lacy Roti Jala pieces */}
-          {[0, 1, 2].map((i) => {
-            const xOff = 44 + i * 32;
-            const yOff = 104 + (i % 2) * 5;
-            return (
-              <g key={i} transform={`translate(${xOff}, ${yOff}) rotate(-12)`}>
-                <rect x="0" y="0" width="48" height="20" rx="9" fill="#FACC15" stroke="#CA8A04" strokeWidth="2" />
-                {/* Lace mesh pattern */}
-                <path d="M6 4 L42 16 M6 16 L42 4 M16 2 L28 18 M28 2 L16 18 M34 2 L44 16" stroke="#B45309" strokeWidth="1.3" strokeOpacity="0.65" />
-                <circle cx="14" cy="10" r="2.2" fill="#FEF3C7" />
-                <circle cx="26" cy="10" r="2.2" fill="#FEF3C7" />
-                <circle cx="37" cy="10" r="2.2" fill="#FEF3C7" />
-              </g>
-            );
-          })}
-          {/* Curry Bowl */}
-          <g transform="translate(138, 66)">
-            <ellipse cx="34" cy="48" rx="34" ry="12" fill="#78350F" />
-            <path d="M2 28 C2 48, 66 48, 66 28 Z" fill="#92400E" />
-            <ellipse cx="34" cy="28" rx="32" ry="12" fill="#FDBA74" stroke="#78350F" strokeWidth="2.5" />
-            <ellipse cx="34" cy="28" rx="28" ry="9.5" fill="#EA580C" />
-            {/* Chicken pieces & herbs in curry */}
-            <ellipse cx="25" cy="27" rx="8" ry="4.5" fill="#FDE047" />
-            <ellipse cx="42" cy="30" rx="7" ry="4" fill="#FACC15" />
-            <circle cx="33" cy="24" r="3" fill="#15803D" />
-            {/* Steam */}
-            <path d="M24 12 Q20 4 26 -2" stroke="#FFF" strokeWidth="2" strokeLinecap="round" className="animate-steam-1" />
-            <path d="M40 14 Q44 6 38 -1" stroke="#FFF" strokeWidth="2" strokeLinecap="round" className="animate-steam-2" />
-          </g>
-        </svg>
-      );
-
-    case 'timpan-aceh':
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Plate */}
-          <ellipse cx="120" cy="128" rx="100" ry="28" fill="#D97706" fillOpacity="0.25" />
-          <ellipse cx="120" cy="123" rx="94" ry="24" fill="#FFFBEB" stroke="#B45309" strokeWidth="2.5" />
-          {/* Wrapped Banana Leaf Timpan */}
-          <g transform="translate(38, 76) rotate(-6)">
-            <rect x="0" y="10" width="90" height="34" rx="10" fill="#15803D" stroke="#14532D" strokeWidth="2.5" />
-            <path d="M12 10 L22 44 M32 10 L42 44 M52 10 L62 44 M72 10 L80 44" stroke="#166534" strokeWidth="2" />
-            <rect x="36" y="10" width="18" height="34" fill="#22C55E" fillOpacity="0.35" />
-          </g>
-          {/* Unwrapped Timpan showing Golden Pumpkin Skin & Pandan Srikaya Filling */}
-          <g transform="translate(86, 94) rotate(5)">
-            {/* Opened banana leaf underneath */}
-            <ellipse cx="58" cy="24" rx="64" ry="18" fill="#22C55E" stroke="#15803D" strokeWidth="2" />
-            {/* Pumpkin glutinous skin */}
-            <rect x="14" y="4" width="84" height="30" rx="15" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
-            {/* Shine highlight */}
-            <path d="M26 11 H76" stroke="#FEF08A" strokeWidth="3" strokeLinecap="round" strokeOpacity="0.8" />
-            {/* Cut cross-section showing srikaya filling */}
-            <ellipse cx="94" cy="19" rx="12" ry="15" fill="#FBBF24" stroke="#B45309" strokeWidth="2" />
-            <ellipse cx="94" cy="19" rx="7" ry="9" fill="#15803D" />
-          </g>
-        </svg>
-      );
-
-    case 'kue-rangi':
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Woven plate */}
-          <ellipse cx="120" cy="126" rx="98" ry="27" fill="#78350F" />
-          <ellipse cx="120" cy="122" rx="90" ry="23" fill="#FEF3C7" stroke="#92400E" strokeWidth="2.5" />
-          <ellipse cx="120" cy="122" rx="75" ry="17" fill="#16A34A" />
-          {/* Half-moon notched Kue Rangi pieces */}
-          {[0, 1, 2].map((i) => {
-            const x = 48 + i * 38;
-            const y = 78 + (i % 2) * 8;
-            return (
-              <g key={i} transform={`translate(${x}, ${y})`}>
-                {/* Coconut sago body */}
-                <path d="M4 14 H62 C62 36, 4 36, 4 14 Z" fill="#FFFBEB" stroke="#D97706" strokeWidth="2.2" />
-                {/* Toasted bottom crust */}
-                <path d="M10 24 C20 34, 46 34, 56 24" stroke="#B45309" strokeWidth="3.5" strokeLinecap="round" />
-                {/* Thick glossy palm sugar glaze on top */}
-                <path d="M4 14 Q18 6, 33 13 T62 14 C56 22, 42 19, 32 22 C20 24, 10 20, 4 14 Z" fill="#78350F" />
-                <path d="M14 14 Q28 11, 46 14" stroke="#FDE68A" strokeWidth="1.8" strokeLinecap="round" strokeOpacity="0.7" />
-              </g>
-            );
-          })}
-        </svg>
-      );
-
-    case 'bandros-keju':
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="120" cy="126" rx="98" ry="27" fill="#92400E" fillOpacity="0.25" />
-          <ellipse cx="120" cy="122" rx="92" ry="23" fill="#FFFFFF" stroke="#D97706" strokeWidth="2.5" />
-          {/* 3 Boat-shaped Bandros with Golden Crust & Grated Cheese */}
-          {[0, 1, 2].map((i) => {
-            const x = 42 + i * 42;
-            const y = 76 + (i === 1 ? -4 : 6);
-            return (
-              <g key={i} transform={`translate(${x}, ${y})`}>
-                {/* Golden buttered bottom shell */}
-                <path d="M2 16 C4 42, 64 42, 66 16 Z" fill="#F59E0B" stroke="#B45309" strokeWidth="2.2" />
-                {/* Soft white coconut rice interior */}
-                <ellipse cx="34" cy="16" rx="31" ry="8" fill="#FFFBEB" stroke="#D97706" strokeWidth="1.5" />
-                {/* Generous Shredded Cheese Mound */}
-                <path d="M12 14 Q20 4, 28 15 Q35 2, 42 14 Q50 5, 56 15" stroke="#FACC15" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M16 11 Q26 1, 36 12 Q45 2, 52 12" stroke="#FEF08A" strokeWidth="2.5" strokeLinecap="round" />
-              </g>
-            );
-          })}
-        </svg>
-      );
-
-    case 'baytat-bengkulu':
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Royal Gold Tray */}
-          <ellipse cx="120" cy="126" rx="100" ry="28" fill="#B45309" />
-          <ellipse cx="120" cy="122" rx="92" ry="24" fill="#FEF3C7" stroke="#92400E" strokeWidth="2.5" />
-          {/* 20x20 Square Tart Isometric View */}
-          <g transform="translate(52, 54)">
-            {/* Base thickness */}
-            <path d="M12 52 L68 78 L124 52 L124 66 L68 92 L12 66 Z" fill="#B45309" stroke="#78350F" strokeWidth="2" />
-            {/* Top Diamond Tart Surface */}
-            <path d="M12 52 L68 26 L124 52 L68 78 Z" fill="#F59E0B" stroke="#78350F" strokeWidth="2.2" />
-            {/* Pineapple Jam Layer Inside */}
-            <path d="M24 52 L68 32 L112 52 L68 72 Z" fill="#B45309" />
-            {/* Lattice Dough Ribbons (Anyaman Pita) */}
-            <path d="M40 42 L92 64 M54 36 L104 58 M28 48 L80 70" stroke="#FDE047" strokeWidth="4.5" strokeLinecap="round" />
-            <path d="M96 42 L44 64 M82 36 L32 58 M108 48 L56 70" stroke="#FACC15" strokeWidth="4.5" strokeLinecap="round" />
-          </g>
-        </svg>
-      );
-
-    case 'kue-jongkong':
-    default:
-      return (
-        <svg viewBox="0 0 240 170" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-          {/* Coaster */}
-          <ellipse cx="120" cy="134" rx="88" ry="22" fill="#A7F3D0" stroke="#059669" strokeWidth="2" />
-          {/* Two Clear Cups showing 3 Distinct Layers */}
-          {[0, 1].map((idx) => {
-            const x = idx === 0 ? 54 : 118;
-            const y = idx === 0 ? 44 : 52;
-            const scale = idx === 0 ? 1 : 0.92;
-            return (
-              <g key={idx} transform={`translate(${x}, ${y}) scale(${scale})`}>
-                {/* Bottom Layer: Palm Sugar Syrup */}
-                <path d="M14 66 L58 66 L54 84 C53 88, 19 88, 18 84 Z" fill="#78350F" />
-                {/* Middle Layer: Silky Green Pandan */}
-                <path d="M10 38 L62 38 L58 66 L14 66 Z" fill="#10B981" />
-                {/* Top Layer: Savory White Coconut Cream */}
-                <path d="M7 16 L65 16 L62 38 L10 38 Z" fill="#FFFBEB" />
-                {/* Cup Rim & Glass Outline */}
-                <path d="M6 14 L66 14 L54 84 C53 88, 19 88, 18 84 Z" stroke="#047857" strokeWidth="2.5" fill="none" />
-                <ellipse cx="36" cy="14" rx="31" ry="6" fill="#FFFFFF" stroke="#047857" strokeWidth="2.2" />
-                {/* Pandan Leaf Garnish & Drizzle */}
-                <ellipse cx="36" cy="15" rx="14" ry="3.5" fill="#78350F" />
-                <path d="M36 13 C42 4, 52 4, 48 14 Z" fill="#15803D" />
-              </g>
-            );
-          })}
-        </svg>
-      );
-  }
+  const src = CAKE_IMAGES[cakeId] || CAKE_IMAGES['roti-jala'];
+  return (
+    <img
+      src={src}
+      alt={cakeId}
+      loading="lazy"
+      className={`${className} object-cover rounded-xl border border-[#E6D5B8] bg-[#FFF9ED]`}
+      draggable={false}
+    />
+  );
 };
 
 export const ChefCharacter: React.FC<{

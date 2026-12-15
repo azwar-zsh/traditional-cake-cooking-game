@@ -122,9 +122,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'rj-1',
-        title: 'Tahap 1: Pilih Takaran Bahan Kering Roti Jala',
+        title: 'Tahap 1: Masukkan Bahan Kering Roti Jala',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 bahan kering (Bahan 1) yang tepat sesuai resep Roti Jala!',
+        instruction: 'Masukkan semua 4 bahan kering (Bahan 1) sesuai resep Roti Jala ke wadah persiapan!',
         chefTip: 'Ingat! Roti Jala menggunakan tepung terigu protein sedang, sedikit tapioka untuk kelenturan, garam, dan kunyit bubuk.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -132,16 +132,14 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Tepung Terigu Protein Sedang', amount: '250 gr', isCorrect: true, iconType: 'flour' },
           { id: 'c2', name: 'Tepung Tapioka', amount: '2 sdt', isCorrect: true, iconType: 'flour' },
           { id: 'c3', name: 'Kunyit Bubuk', amount: '1/2 sdt', isCorrect: true, iconType: 'spice' },
-          { id: 'c4', name: 'Garam Halus', amount: '3/4 sdt', isCorrect: true, iconType: 'spice' },
-          { id: 'c5', name: 'Baking Soda', amount: '2 sdt', isCorrect: false, iconType: 'spice' },
-          { id: 'c6', name: 'Kelapa Parut Muda', amount: '300 gr', isCorrect: false, iconType: 'coconut' }
+          { id: 'c4', name: 'Garam Halus', amount: '3/4 sdt', isCorrect: true, iconType: 'spice' }
         ]
       },
       {
         id: 'rj-2',
         title: 'Tahap 2: Masukkan Bahan Cair & Rempah Kari',
         type: 'DRAG_DROP',
-        instruction: 'Seret (Drag & Drop) atau ketuk bahan cair Roti Jala & rempah utama Kari ke dalam wadah!',
+        instruction: 'Masukkan semua bahan cair Roti Jala & rempah utama Kari ke dalam wadah. Seret atau ketuk setiap bahan!',
         chefTip: 'Campurkan telur, santan 400 ml, minyak, serta rempah kari seperti bunga lawang, kapulaga, dan serai.',
         vesselType: 'bowl',
         targetContainerLabel: 'Mangkuk Adonan & Rempah',
@@ -149,8 +147,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'd1', label: 'Telur Ayam', sublabel: '1 butir', isRequired: true, color: '#F59E0B', iconType: 'egg' },
           { id: 'd2', label: 'Santan Cair', sublabel: '400 ml', isRequired: true, color: '#FEFCE8', iconType: 'liquid' },
           { id: 'd3', label: 'Minyak Sayur', sublabel: '1 sdm', isRequired: true, color: '#FDE047', iconType: 'liquid' },
-          { id: 'd4', label: 'Kapulaga, Serai & Kayu Manis', sublabel: 'Rempah Kari', isRequired: true, color: '#B45309', iconType: 'spice' },
-          { id: 'd5', label: 'Selai Nanas', sublabel: '400 gr (Bukan bahan)', isRequired: false, color: '#EAB308', iconType: 'fruit' }
+          { id: 'd4', label: 'Kapulaga, Serai & Kayu Manis', sublabel: 'Rempah Kari', isRequired: true, color: '#B45309', iconType: 'spice' }
         ]
       },
       {
@@ -237,9 +234,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'ta-1',
-        title: 'Tahap 1: Seleksi Bahan Kulit & Isian Srikaya Aceh',
+        title: 'Tahap 1: Masukkan Bahan Kulit & Isian Srikaya Aceh',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 bahan autentik untuk membuat Kulit Timpan Labu dan Isian Srikaya Aceh!',
+        instruction: 'Masukkan semua 4 bahan autentik resep Kulit Timpan Labu dan Isian Srikaya Aceh ke wadah!',
         chefTip: 'Ciri khas Timpan Aceh adalah kulit dari labu kuning + tepung ketan, serta isian srikaya pandan dengan sejumput jintan.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -247,16 +244,14 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Labu Kuning (Puree)', amount: '300 gr', isCorrect: true, iconType: 'fruit' },
           { id: 'c2', name: 'Tepung Ketan', amount: '300 gr', isCorrect: true, iconType: 'flour' },
           { id: 'c3', name: 'Telur & Jus Daun Pandan', amount: '250 ml + 5 helai', isCorrect: true, iconType: 'egg' },
-          { id: 'c4', name: 'Sejumput Jintan & Santan Kental', amount: '190 ml', isCorrect: true, iconType: 'spice' },
-          { id: 'c5', name: 'Keju Cheddar Parut', amount: '150 gr', isCorrect: false, iconType: 'butter' },
-          { id: 'c6', name: 'Tepung Sagu Tani', amount: '250 gr', isCorrect: false, iconType: 'flour' }
+          { id: 'c4', name: 'Sejumput Jintan & Santan Kental', amount: '190 ml', isCorrect: true, iconType: 'spice' }
         ]
       },
       {
         id: 'ta-2',
         title: 'Tahap 2: Racik Adonan Srikaya & Minyak Olesan',
         type: 'DRAG_DROP',
-        instruction: 'Masukkan bahan-bahan Isian Srikaya ke dalam panci masak untuk dikentalkan!',
+        instruction: 'Masukkan semua bahan Isian Srikaya ke dalam panci masak untuk dikentalkan!',
         chefTip: 'Srikaya dimasak perlahan dari campuran telur, gula, santan kental, jus pandan, tepung beras, dan sejumput jintan.',
         vesselType: 'pot',
         targetContainerLabel: 'Panci Selai Srikaya',
@@ -264,8 +259,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'd1', label: 'Telur & Gula Pasir', sublabel: '250 ml + 250 gr', isRequired: true, color: '#FBBF24', iconType: 'egg' },
           { id: 'd2', label: 'Endapan Jus Pandan', sublabel: '5 helai daun', isRequired: true, color: '#22C55E', iconType: 'leaf' },
           { id: 'd3', label: 'Santan Kental & Tepung Beras', sublabel: '190 ml + 1 sdm', isRequired: true, color: '#FEFCE8', iconType: 'liquid' },
-          { id: 'd4', label: 'Bubuk Jintan Halus', sublabel: 'Sejumput', isRequired: true, color: '#92400E', iconType: 'spice' },
-          { id: 'd5', label: 'Cabai Merah Halus', sublabel: '4 buah (Bukan bahan)', isRequired: false, color: '#DC2626', iconType: 'spice' }
+          { id: 'd4', label: 'Bubuk Jintan Halus', sublabel: 'Sejumput', isRequired: true, color: '#92400E', iconType: 'spice' }
         ]
       },
       {
@@ -351,9 +345,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'kr-1',
-        title: 'Tahap 1: Pilih Bahan Utama Adonan Kue Rangi',
+        title: 'Tahap 1: Masukkan Bahan Utama Adonan Kue Rangi',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 bahan adonan Kue Rangi yang akurat (hati-hati jangan tertukar dengan Bandros)!',
+        instruction: 'Masukkan semua 4 bahan adonan Kue Rangi sesuai resep ke wadah!',
         chefTip: 'Ingat! Kue Rangi menggunakan tepung sagu/tapioka 150 g dan kelapa parut 300 g tanpa tambahan santan cair.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -361,9 +355,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Tepung Sagu / Tapioka', amount: '150 g', isCorrect: true, iconType: 'flour' },
           { id: 'c2', name: 'Kelapa Parut Agak Muda', amount: '300 g', isCorrect: true, iconType: 'coconut' },
           { id: 'c3', name: 'Gula Pasir', amount: '70 gr', isCorrect: true, iconType: 'sugar' },
-          { id: 'c4', name: 'Garam & Vanili Bubuk', amount: '1/2 sdt & 1/4 sdt', isCorrect: true, iconType: 'spice' },
-          { id: 'c5', name: 'Santan Encer', amount: '600 ml', isCorrect: false, iconType: 'liquid' },
-          { id: 'c6', name: 'Kuning Telur', amount: '4 butir', isCorrect: false, iconType: 'egg' }
+          { id: 'c4', name: 'Garam & Vanili Bubuk', amount: '1/2 sdt & 1/4 sdt', isCorrect: true, iconType: 'spice' }
         ]
       },
       {
@@ -395,7 +387,7 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'kr-4',
         title: 'Tahap 4: Masukkan Bahan Saus Gula Merah',
         type: 'DRAG_DROP',
-        instruction: 'Seret semua bahan pembuat Saus Gula Merah Kental ke dalam panci rebusan!',
+        instruction: 'Masukkan semua bahan pembuat Saus Gula Merah Kental ke dalam panci rebusan!',
         chefTip: 'Saus gula merah Kue Rangi dikentalkan menggunakan larutan 1 sdt maizena dalam 1 sdm air.',
         vesselType: 'pot',
         targetContainerLabel: 'Panci Saus Gula Merah',
@@ -403,8 +395,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'd1', label: 'Gula Merah Sisir', sublabel: '100 g', isRequired: true, color: '#78350F', iconType: 'sugar' },
           { id: 'd2', label: 'Air Bersih', sublabel: '150 ml', isRequired: true, color: '#E0F2FE', iconType: 'liquid' },
           { id: 'd3', label: 'Daun Pandan', sublabel: '1 lembar', isRequired: true, color: '#16A34A', iconType: 'leaf' },
-          { id: 'd4', label: 'Larutan Maizena', sublabel: '1 sdt + 1 sdm air', isRequired: true, color: '#FEF9C3', iconType: 'flour' },
-          { id: 'd5', label: 'Susu Kental Manis', sublabel: 'Bukan bahan saus rangi', isRequired: false, color: '#FEF08A', iconType: 'liquid' }
+          { id: 'd4', label: 'Larutan Maizena', sublabel: '1 sdt + 1 sdm air', isRequired: true, color: '#FEF9C3', iconType: 'flour' }
         ]
       },
       {
@@ -465,9 +456,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'bk-1',
-        title: 'Tahap 1: Pilih Komposisi Bahan Bandros Priangan',
+        title: 'Tahap 1: Masukkan Komposisi Bahan Bandros Priangan',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 bahan utama adonan Bandros sesuai resep modul pengolahan!',
+        instruction: 'Masukkan semua 4 bahan utama adonan Bandros sesuai resep ke wadah!',
         chefTip: 'Bandros menggunakan kombinasi 200 gr tepung beras, 2 sdm tepung terigu, kelapa parut muda, dan 600 ml santan encer.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -475,16 +466,14 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Tepung Beras & Tepung Terigu', amount: '200 gr + 2 sdm', isCorrect: true, iconType: 'flour' },
           { id: 'c2', name: 'Kelapa Parut Muda', amount: '300 gr', isCorrect: true, iconType: 'coconut' },
           { id: 'c3', name: 'Santan Encer', amount: '600 ml', isCorrect: true, iconType: 'liquid' },
-          { id: 'c4', name: 'Garam & Margarin Cetakan', amount: '1 sdt + olesan', isCorrect: true, iconType: 'butter' },
-          { id: 'c5', name: 'Pasta Pandan Hijau', amount: '2 sdm', isCorrect: false, iconType: 'leaf' },
-          { id: 'c6', name: 'Labu Kuning Kukus', amount: '300 gr', isCorrect: false, iconType: 'fruit' }
+          { id: 'c4', name: 'Garam & Margarin Cetakan', amount: '1 sdt + olesan', isCorrect: true, iconType: 'butter' }
         ]
       },
       {
         id: 'bk-2',
         title: 'Tahap 2: Campur Bahan Kering, Kelapa & Santan',
         type: 'DRAG_DROP',
-        instruction: 'Masukkan bahan adonan Bandros ke dalam mangkuk adonan untuk dicampur!',
+        instruction: 'Masukkan semua bahan adonan Bandros ke dalam mangkuk adonan untuk dicampur!',
         chefTip: 'Campurkan bahan kering lebih dulu, disusul kelapa parut muda, lalu tuangkan santan encer.',
         vesselType: 'bowl',
         targetContainerLabel: 'Mangkuk Adonan Bandros',
@@ -492,8 +481,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'd1', label: 'Tepung Beras & Terigu', sublabel: '200 gr + 2 sdm', isRequired: true, color: '#F8FAFC', iconType: 'flour' },
           { id: 'd2', label: 'Garam Halus', sublabel: '1 sdt', isRequired: true, color: '#E2E8F0', iconType: 'spice' },
           { id: 'd3', label: 'Kelapa Parut Muda', sublabel: '300 gr', isRequired: true, color: '#FEF9C3', iconType: 'coconut' },
-          { id: 'd4', label: 'Santan Encer', sublabel: '600 ml', isRequired: true, color: '#FFFBEB', iconType: 'liquid' },
-          { id: 'd5', label: 'Bumbu Kari Ayam', sublabel: 'Bukan bahan bandros', isRequired: false, color: '#D97706', iconType: 'spice' }
+          { id: 'd4', label: 'Santan Encer', sublabel: '600 ml', isRequired: true, color: '#FFFBEB', iconType: 'liquid' }
         ]
       },
       {
@@ -579,9 +567,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'bb-1',
-        title: 'Tahap 1: Pilih Bahan Dough & Selai Nanas Baytat',
+        title: 'Tahap 1: Masukkan Bahan Dough & Selai Nanas Baytat',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 kelompok bahan yang tepat untuk membuat Kue Baytat Bengkulu!',
+        instruction: 'Masukkan semua 4 kelompok bahan resep Kue Baytat Bengkulu ke wadah persiapan!',
         chefTip: 'Dough Baytat memakai santan kental, kuning telur, margarin, dan baking soda; olesannya diberi 1 tetes perisa pisang!',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -589,24 +577,21 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Tepung Terigu, Gula & Santan Kental', amount: '1 kg + 300 gr + 500 ml', isCorrect: true, iconType: 'flour' },
           { id: 'c2', name: 'Margarin, 4 Kuning Telur & Baking Soda', amount: '250 g + 4 btr + 2 sdt', isCorrect: true, iconType: 'egg' },
           { id: 'c3', name: 'Nanas Halus, Kayu Manis & Pandan', amount: '400 gr + rempah', isCorrect: true, iconType: 'fruit' },
-          { id: 'c4', name: 'Olesan Kuning Telur + Perisa Pisang', amount: '1 btr + 1 tetes', isCorrect: true, iconType: 'liquid' },
-          { id: 'c5', name: 'Tepung Ketan & Labu Kuning', amount: '300 gr', isCorrect: false, iconType: 'flour' },
-          { id: 'c6', name: 'Ayam Potong & Bunga Lawang', amount: '500 gr', isCorrect: false, iconType: 'meat' }
+          { id: 'c4', name: 'Olesan Kuning Telur + Perisa Pisang', amount: '1 btr + 1 tetes', isCorrect: true, iconType: 'liquid' }
         ]
       },
       {
         id: 'bb-2',
         title: 'Tahap 2: Masak Selai Nanas Rempah Kayu Manis',
         type: 'DRAG_DROP',
-        instruction: 'Masukkan bahan-bahan pembuat Selai Nanas Baytat ke dalam panci anti lengket!',
+        instruction: 'Masukkan semua bahan pembuat Selai Nanas Baytat ke dalam panci anti lengket!',
         chefTip: 'Nanas dihaluskan dengan chopper tanpa tambahan air, dimasak bersama kayu manis & pandan hingga menyusut baru diberi gula.',
         vesselType: 'pot',
         targetContainerLabel: 'Panci Selai Nanas',
         dragItems: [
           { id: 'd1', label: 'Nanas Matang Halus', sublabel: '400 gr (Tanpa air)', isRequired: true, color: '#FACC15', iconType: 'fruit' },
           { id: 'd2', label: 'Kayu Manis & Daun Pandan', sublabel: '2 cm + 2 lembar', isRequired: true, color: '#92400E', iconType: 'spice' },
-          { id: 'd3', label: 'Gula Pasir & Sedikit Garam', sublabel: '100 gr', isRequired: true, color: '#FEF9C3', iconType: 'sugar' },
-          { id: 'd4', label: 'Santan Encer 750 ml', sublabel: 'Bukan untuk selai nanas', isRequired: false, color: '#F8FAFC', iconType: 'liquid' }
+          { id: 'd3', label: 'Gula Pasir & Sedikit Garam', sublabel: '100 gr', isRequired: true, color: '#FEF9C3', iconType: 'sugar' }
         ]
       },
       {
@@ -690,9 +675,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     stages: [
       {
         id: 'kj-1',
-        title: 'Tahap 1: Pilih Bahan Tiga Lapisan Kue Jongkong',
+        title: 'Tahap 1: Masukkan Bahan Tiga Lapisan Kue Jongkong',
         type: 'MULTI_CHOICE',
-        instruction: 'Pilih 4 bahan utama pembentuk 3 lapisan Kue Jongkong Lapis Gula Merah!',
+        instruction: 'Masukkan semua 4 bahan utama pembentuk 3 lapisan Kue Jongkong Lapis Gula Merah!',
         chefTip: 'Kue Jongkong memadukan tepung beras + sedikit tapioka agar teksturnya lembut silky, ditambah pasta pandan, santan, dan gula aren.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
@@ -700,16 +685,14 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'c1', name: 'Tepung Beras & Tepung Tapioka', amount: '75g/80g + 15g/30g', isCorrect: true, iconType: 'flour' },
           { id: 'c2', name: 'Santan Kental & Air', amount: '200 g + 600 g', isCorrect: true, iconType: 'liquid' },
           { id: 'c3', name: 'Pasta Pandan & Daun Pandan', amount: '1 sdt + 1 lembar', isCorrect: true, iconType: 'leaf' },
-          { id: 'c4', name: 'Gula Aren Iris', amount: '250 g', isCorrect: true, iconType: 'sugar' },
-          { id: 'c5', name: 'Kelapa Parut Kasar', amount: '300 g', isCorrect: false, iconType: 'coconut' },
-          { id: 'c6', name: 'Selai Nanas Kayu Manis', amount: '400 g', isCorrect: false, iconType: 'fruit' }
+          { id: 'c4', name: 'Gula Aren Iris', amount: '250 g', isCorrect: true, iconType: 'sugar' }
         ]
       },
       {
         id: 'kj-2',
         title: 'Tahap 2: Racik Adonan Lapisan Hijau Pandan di Panci',
         type: 'DRAG_DROP',
-        instruction: 'Masukkan bahan Lapisan Hijau Pandan ke dalam panci sebelum menyalakan api!',
+        instruction: 'Masukkan semua bahan Lapisan Hijau Pandan ke dalam panci sebelum menyalakan api!',
         chefTip: 'Aduk semua tepung dan cairan dalam keadaan dingin terlebih dahulu supaya tidak bergerindil saat dipanaskan.',
         vesselType: 'pot',
         targetContainerLabel: 'Panci Lapisan Pandan',
@@ -717,8 +700,7 @@ export const CAKES_DATA: CakeRecipe[] = [
           { id: 'd1', label: 'Tepung Beras & Tapioka', sublabel: '75 g + 15 g', isRequired: true, color: '#F8FAFC', iconType: 'flour' },
           { id: 'd2', label: 'Santan Kental & Air', sublabel: '200 g + 600 g', isRequired: true, color: '#FEFCE8', iconType: 'liquid' },
           { id: 'd3', label: 'Gula Pasir & Vanili', sublabel: '35 g + 1/4 sdt', isRequired: true, color: '#FEF9C3', iconType: 'sugar' },
-          { id: 'd4', label: 'Pasta & Daun Pandan', sublabel: '1 sdt + 1 lembar', isRequired: true, color: '#10B981', iconType: 'leaf' },
-          { id: 'd5', label: 'Kunyit Bubuk Kari', sublabel: 'Bukan bahan jongkong', isRequired: false, color: '#D97706', iconType: 'spice' }
+          { id: 'd4', label: 'Pasta & Daun Pandan', sublabel: '1 sdt + 1 lembar', isRequired: true, color: '#10B981', iconType: 'leaf' }
         ]
       },
       {
