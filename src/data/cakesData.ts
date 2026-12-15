@@ -88,7 +88,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Roti tipis berbentuk jaring lentur berwarna kuning kunyit yang disajikan hangat bersama kuah kari ayam kaya rempah Nusantara.',
     accentColor: '#D97706',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/cakes/roti-jala.svg',
+    referenceDocImage: '/assets/cakes/roti-jala.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Roti Jala (Bahan 1 & 2)',
@@ -201,7 +201,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Kue basah tradisional kebanggaan Aceh berbahan puree labu kuning dan tepung ketan dengan isian selai srikaya pandan beraroma jintan.',
     accentColor: '#15803D',
     bgTint: '#DCFCE7',
-    referenceDocImage: '/assets/cakes/timpan-aceh.svg',
+    referenceDocImage: '/assets/cakes/timpan-aceh.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Kulit Timpan (Bahan A & B)',
@@ -313,7 +313,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Kue tradisional khas Betawi berbahan kelapa parut agak muda dan tepung sagu/tapioka yang dipanggang di cetakan khusus, disiram saus gula merah kental.',
     accentColor: '#92400E',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/cakes/kue-rangi.svg',
+    referenceDocImage: '/assets/cakes/kue-rangi.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Adonan Rangi',
@@ -424,7 +424,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Kue tradisional khas Sunda berbahan tepung beras, kelapa parut muda, dan santan encer yang dimasak dalam cetakan cekung beroles margarin dengan taburan keju.',
     accentColor: '#D97706',
     bgTint: '#FEF9C3',
-    referenceDocImage: '/assets/cakes/bandros-keju.svg',
+    referenceDocImage: '/assets/cakes/bandros-keju.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Adonan Bandros',
@@ -535,7 +535,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Kue tart tradisional bangsawan Bengkulu berselimut selai nanas kayu manis dengan hiasan anyaman pita adonan bersantan yang dipanggang keemasan.',
     accentColor: '#B45309',
     bgTint: '#FEF3C7',
-    referenceDocImage: '/assets/cakes/baytat-bengkulu.svg',
+    referenceDocImage: '/assets/cakes/baytat-bengkulu.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Bahan Dough Baytat',
@@ -645,7 +645,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     shortDesc: 'Puding bubur sumsum tradisional tiga lapis dalam cup: lapisan hijau pandan yang lembut silky, lapisan putih santan gurih, dan saus gula aren murni.',
     accentColor: '#047857',
     bgTint: '#D1FAE5',
-    referenceDocImage: '/assets/cakes/kue-jongkong.svg',
+    referenceDocImage: '/assets/cakes/kue-jongkong.jpg',
     ingredientGroups: [
       {
         groupTitle: 'Saus Gula Merah & Lapisan Hijau Pandan',
@@ -745,4 +745,5 @@ export const CAKES_DATA: CakeRecipe[] = [
     ]
   }
 ];
+
 

@@ -1,12 +1,12 @@
-import React from 'react';
+﻿import React from 'react';
 
 const CAKE_IMAGES: Record<string, string> = {
-  'roti-jala': '/assets/cakes/roti-jala.svg',
-  'timpan-aceh': '/assets/cakes/timpan-aceh.svg',
-  'kue-rangi': '/assets/cakes/kue-rangi.svg',
-  'bandros-keju': '/assets/cakes/bandros-keju.svg',
-  'baytat-bengkulu': '/assets/cakes/baytat-bengkulu.svg',
-  'kue-jongkong': '/assets/cakes/kue-jongkong.svg',
+  'roti-jala': '/assets/cakes/roti-jala.jpg',
+  'timpan-aceh': '/assets/cakes/timpan-aceh.jpg',
+  'kue-rangi': '/assets/cakes/kue-rangi.jpg',
+  'bandros-keju': '/assets/cakes/bandros-keju.jpg',
+  'baytat-bengkulu': '/assets/cakes/baytat-bengkulu.jpg',
+  'kue-jongkong': '/assets/cakes/kue-jongkong.jpg',
 };
 
 export const CakeIllustration: React.FC<{ cakeId: string; className?: string }> = ({
@@ -177,3 +177,4 @@ export const IngredientIcon: React.FC<{
       );
   }
 };
+
