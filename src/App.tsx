@@ -71,12 +71,8 @@ export default function App() {
   const handleClickStartPlay = () => {
     soundFX.playBGM();
     soundFX.playPop(580);
-    if (!nickname.trim()) {
-      setNicknameInput('');
-      setIsNicknameModalOpen(true);
-    } else {
-      setScreen('MENU_SELECTOR');
-    }
+    setNicknameInput(nickname);
+    setIsNicknameModalOpen(true);
   };
 
   const handleConfirmNickname = (e: React.FormEvent) => {
