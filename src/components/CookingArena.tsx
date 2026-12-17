@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import {
   CakeRecipe,
   CookingStage,
+  IngredientChoice,
   SequenceStepItem,
 } from '../data/cakesData';
 import {
@@ -24,6 +25,12 @@ import {
   Hand,
   CookingPot,
   UtensilsCrossed,
+  ShoppingBasket,
+  XCircle,
+  RotateCcw,
+  Trash2,
+  ArrowRight,
+  HelpCircle,
 } from 'lucide-react';
 
 export interface ScoreBreakdown {
@@ -42,6 +49,39 @@ interface CookingArenaProps {
   onToggleMute: () => void;
   onExitToMenu: () => void;
   onFinishGame: (breakdown: ScoreBreakdown) => void;
+}
+
+interface MaterialEvaluation {
+  selectedItems: IngredientChoice[];
+  correctSelected: IngredientChoice[];
+  wrongSelected: IngredientChoice[];
+  missedCorrect: IngredientChoice[];
+  isPerfect: boolean;
+  penalty: number;
+}
+
+function evaluateMaterialSelection(
+  choices: IngredientChoice[],
+  selectedIds: string[]
+): MaterialEvaluation {
+  const selectedItems = selectedIds
+    .map((id) => choices.find((choice) => choice.id === id))
+    .filter((choice): choice is IngredientChoice => Boolean(choice));
+  const correctSelected = selectedItems.filter((choice) => choice.isCorrect);
+  const wrongSelected = selectedItems.filter((choice) => !choice.isCorrect);
+  const totalCorrect = choices.filter((choice) => choice.isCorrect).length;
+  const missedCorrect = choices.filter(
+    (choice) => choice.isCorrect && !selectedIds.includes(choice.id)
+  );
+
+  return {
+    selectedItems,
+    correctSelected,
+    wrongSelected,
+    missedCorrect,
+    isPerfect: correctSelected.length === totalCorrect && wrongSelected.length === 0,
+    penalty: wrongSelected.length * 5 + missedCorrect.length * 3,
+  };
 }
 
 export const CookingArena: React.FC<CookingArenaProps> = ({
@@ -69,8 +109,9 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
   const [chefMood, setChefMood] = useState<'happy' | 'excited' | 'oops' | 'focus'>('happy');
   const [stageCompleted, setStageCompleted] = useState(false);
 
-  // 1. MULTI_CHOICE state
+  // 1. MULTI_CHOICE state (pilih bahan ke wadah, ala Rendang Quest)
   const [selectedChoices, setSelectedChoices] = useState<string[]>([]);
+  const [materialsChecked, setMaterialsChecked] = useState(false);
 
   // 2. DRAG_DROP state
   const [droppedItemIds, setDroppedItemIds] = useState<string[]>([]);
@@ -92,42 +133,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
   // 5. SEQUENCING state
   const [selectedSequenceIds, setSelectedSequenceIds] = useState<string[]>([]);
 
-  // Tahap 1 tetap memilih bahan, tapi semua bahan langsung diseret (tanpa pengecoh).
-  const playStages = useMemo(() => {
-    const first = cake.stages[0];
-    const iconColors: Record<string, string> = {
-      flour: '#FEF3C7',
-      coconut: '#F8FAFC',
-      sugar: '#FEF9C3',
-      egg: '#F59E0B',
-      spice: '#B45309',
-      liquid: '#FEFCE8',
-      leaf: '#10B981',
-      butter: '#FDE68A',
-      fruit: '#FACC15',
-      meat: '#DC2626',
-    };
-    const firstAsDrag: CookingStage = {
-      ...first,
-      id: `${first.id}-drag`,
-      type: 'DRAG_DROP',
-      instruction: `${first.instruction} Seret semua bahan di meja ke wadah — semuanya bahan resep, tanpa pengecoh.`,
-      targetContainerLabel: 'Wadah Persiapan Bahan',
-      dragItems: (first.choices || []).map((choice, i) => ({
-        id: `d-${first.id}-${i}`,
-        label: choice.name,
-        sublabel: choice.amount,
-        isRequired: true,
-        color: iconColors[choice.iconType] || '#F59E0B',
-        iconType: choice.iconType,
-      })),
-    };
-    const cookingStages = cake.stages
-      .slice(1)
-      .filter((stage) => stage.type !== 'DRAG_DROP');
-    return [firstAsDrag, ...cookingStages];
-  }, [cake.id]);
-  const currentStage: CookingStage = playStages[currentStageIdx];
+  const currentStage: CookingStage = cake.stages[currentStageIdx];
 
   function shuffle<T>(arr: T[]): T[] {
     const a = [...arr];
@@ -138,17 +144,23 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     return a;
   }
 
+  // Acak urutan bahan/langkah setiap kali tahap dimulai
   const shuffledChoices = useMemo(
-    () => (currentStage?.choices ? shuffle(currentStage.choices) : []),
-    [currentStageIdx, cake.id]
+    () => (currentStage.choices ? shuffle(currentStage.choices) : []),
+    [currentStage.id]
   );
   const shuffledDragItems = useMemo(
-    () => (currentStage?.dragItems ? shuffle(currentStage.dragItems) : []),
-    [currentStageIdx, cake.id]
+    () => (currentStage.dragItems ? shuffle(currentStage.dragItems) : []),
+    [currentStage.id]
   );
   const shuffledSequenceItems = useMemo(
-    () => (currentStage?.sequenceItems ? shuffle(currentStage.sequenceItems) : []),
-    [currentStageIdx, cake.id]
+    () => (currentStage.sequenceItems ? shuffle(currentStage.sequenceItems) : []),
+    [currentStage.id]
+  );
+
+  const materialEvaluation = useMemo(
+    () => evaluateMaterialSelection(currentStage.choices || [], selectedChoices),
+    [currentStage, selectedChoices]
   );
 
   // Global countdown timer
@@ -171,6 +183,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     setFeedback(null);
     setChefMood('focus');
     setSelectedChoices([]);
+    setMaterialsChecked(false);
     setDroppedItemIds([]);
     setDragOverVessel(false);
     setStirProgress(0);
@@ -247,7 +260,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     });
 
     setTimeout(() => {
-      if (currentStageIdx + 1 < playStages.length) {
+      if (currentStageIdx + 1 < cake.stages.length) {
         setCurrentStageIdx((prev) => prev + 1);
       } else {
         soundFX.playFanfare();
@@ -282,10 +295,11 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     });
   };
 
-  // --- HANDLERS FOR 1. MULTI_CHOICE ---
+  // --- HANDLERS FOR 1. MULTI_CHOICE (Pilih Bahan ala Rendang Quest) ---
   const handleToggleChoice = (choiceId: string) => {
-    if (stageCompleted) return;
+    if (stageCompleted || materialsChecked) return;
     soundFX.playPop(540);
+    setFeedback(null);
     setSelectedChoices((prev) =>
       prev.includes(choiceId)
         ? prev.filter((id) => id !== choiceId)
@@ -293,28 +307,106 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     );
   };
 
+  const handleRemoveChoice = (choiceId: string) => {
+    if (stageCompleted || materialsChecked) return;
+    soundFX.playPop(420);
+    setSelectedChoices((prev) => prev.filter((id) => id !== choiceId));
+  };
+
+  const handleClearChoices = () => {
+    if (stageCompleted || materialsChecked) return;
+    soundFX.playPop(380);
+    setSelectedChoices([]);
+    setFeedback(null);
+  };
+
   const handleVerifyMultiChoice = () => {
-    if (stageCompleted || !currentStage.choices) return;
-    const pool = shuffledChoices.length ? shuffledChoices : currentStage.choices;
-    const requiredCount = currentStage.requiredSelectCount || currentStage.choices.filter((c) => c.isCorrect).length;
-    if (selectedChoices.length !== requiredCount) {
-      triggerMistake(
-        'material',
-        2,
-        `Ups! Pilih tepat ${requiredCount} bahan resep (tanpa pengecoh) (-2 poin).`
-      );
-      return;
-    }
-    const wrong = selectedChoices.filter((id) => !pool.find((c) => c.id === id)?.isCorrect);
-    if (wrong.length === 0) {
-      triggerStageSuccess('Hebat! Semua bahan resep sudah masuk lengkap dan tepat.');
+    if (stageCompleted || materialsChecked || !currentStage.choices) return;
+    if (selectedChoices.length === 0) return;
+
+    const evaluation = evaluateMaterialSelection(currentStage.choices, selectedChoices);
+    setMaterialsChecked(true);
+
+    if (evaluation.isPerfect) {
+      soundFX.playSuccess();
+      setChefMood('excited');
+      setFeedback({
+        type: 'success',
+        text: `Sempurna! Semua ${evaluation.correctSelected.length} bahan resep ${cake.name} tepat dan bebas pengecoh.`,
+      });
+    } else if (evaluation.wrongSelected.length > 0) {
+      soundFX.playError();
+      setChefMood('oops');
+      setFeedback({
+        type: 'error',
+        text: `Ups! Ada ${evaluation.wrongSelected.length} bahan pengecoh di wadah dan ${evaluation.missedCorrect.length} bahan resep yang terlewat. Baca penjelasannya!`,
+      });
     } else {
-      triggerMistake(
-        'material',
-        5,
-        'Ups! Ada bahan pengecoh / tidak sesuai resep (-5 poin). Coba periksa kembali!'
+      soundFX.playPop(500);
+      setChefMood('happy');
+      setFeedback({
+        type: 'info',
+        text: `Hampir lengkap! Masih ada ${evaluation.missedCorrect.length} bahan resep yang belum masuk ke wadah.`,
+      });
+    }
+  };
+
+  const handleEditMaterialSelection = () => {
+    if (stageCompleted) return;
+    soundFX.playPop(460);
+    setMaterialsChecked(false);
+    setChefMood('focus');
+    setFeedback(null);
+  };
+
+  const handleContinueMaterialStage = () => {
+    if (stageCompleted) return;
+    const evaluation = evaluateMaterialSelection(
+      currentStage.choices || [],
+      selectedChoices
+    );
+    const penalty = evaluation.penalty;
+
+    if (penalty > 0) {
+      setMaterialOrderPenalty((prev) => Math.min(60, prev + penalty));
+      setMistakesCount(
+        (prev) => prev + evaluation.wrongSelected.length + evaluation.missedCorrect.length
       );
     }
+
+    soundFX.playSuccess();
+    setStageCompleted(true);
+    setChefMood('excited');
+    setFeedback({
+      type: evaluation.isPerfect ? 'success' : 'info',
+      text: evaluation.isPerfect
+        ? 'Hebat! Bahan sudah lengkap dan tepat. Lanjut ke tahap memasak berikutnya!'
+        : `Bahan sudah diperiksa. Pengurangan ${penalty} poin dari komponen Ketepatan Bahan. Lanjut ke tahap berikutnya!`,
+    });
+
+    const nextStageIdx = currentStageIdx + 1;
+    setTimeout(() => {
+      if (nextStageIdx < cake.stages.length) {
+        setCurrentStageIdx(nextStageIdx);
+      } else {
+        soundFX.playFanfare();
+        const nextMaterialScore = Math.max(
+          0,
+          60 - Math.min(60, materialOrderPenalty + penalty)
+        );
+        onFinishGame({
+          totalScore: Math.min(
+            100,
+            Math.max(0, nextMaterialScore + livePrecisionScore + liveTimeScore)
+          ),
+          materialOrderScore: nextMaterialScore,
+          miniGamePrecisionScore: livePrecisionScore,
+          timeSpeedScore: liveTimeScore,
+          timeSpentSeconds: Math.max(1, timeSpent),
+          mistakesCount,
+        });
+      }
+    }, 900);
   };
 
   // --- HANDLERS FOR 2. DRAG_DROP ---
@@ -494,7 +586,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
               );
             })}
             <span className="ml-2 text-xs font-semibold text-[#6D4C41] font-mono-tabular">
-              Tahap {currentStageIdx + 1}/{playStages.length}
+              Tahap {currentStageIdx + 1}/{cake.stages.length}
             </span>
           </div>
 
@@ -656,7 +748,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3E8D6]">
             <div>
               <div className="text-xs font-semibold text-[#D97706]">
-                {currentStage.type === 'MULTI_CHOICE' && 'Mekanisme 1 · Masukkan Semua Bahan Resep'}
+                {currentStage.type === 'MULTI_CHOICE' && 'Mekanisme 1 · Pilih Bahan Resep ke Wadah'}
                 {currentStage.type === 'DRAG_DROP' && 'Mekanisme 2 · Masukkan Semua Bahan ke Wadah'}
                 {currentStage.type === 'STIRRING' && 'Mekanisme 3 · Aduk Adonan (Speed Gauge)'}
                 {currentStage.type === 'TIMING_TAP' && 'Mekanisme 4 · Timing Matang Seperti Asli'}
@@ -682,66 +774,368 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
           </div>
 
           {/* ==============================================================
-              MINI-GAME 1: MULTI-CHOICE MATERIAL
+              MINI-GAME 1: PILIH BAHAN KE WADAH (ALa RENDANG QUEST)
              ============================================================== */}
-          {currentStage.type === 'MULTI_CHOICE' && currentStage.choices && (
-            <div className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {shuffledChoices.map((choice) => {
-                  const isSelected = selectedChoices.includes(choice.id);
-                  return (
-                    <button
-                      key={choice.id}
-                      type="button"
-                      onClick={() => handleToggleChoice(choice.id)}
-                      className={`flex items-center justify-between p-4 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                        isSelected
-                          ? 'border-[#D97706] bg-[#FEF3C7]/70 shadow-xs'
-                          : 'border-[#E6D5B8] bg-[#FFFDF9] hover:border-[#D97706]/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-xl bg-white border border-[#E6D5B8] flex items-center justify-center shrink-0">
-                          <IngredientIcon type={choice.iconType} className="w-8 h-8" />
-                        </div>
+          {currentStage.type === 'MULTI_CHOICE' && currentStage.choices && (() => {
+            const totalCorrect = currentStage.choices.filter((c) => c.isCorrect).length;
+
+            return (
+              <div className="space-y-5">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                  {/* Meja Bahan (8 kolom) */}
+                  <div className="lg:col-span-8 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs font-bold text-[#6D4C41]">
+                        Meja Bahan Dapur ({shuffledChoices.length} Pilihan)
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#8D6E63]">
+                        {materialsChecked
+                          ? 'Periksa hasil lalu ubah pilihan bila perlu'
+                          : 'Sentuh kartu untuk memilih atau membatalkan'}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      {shuffledChoices.map((choice) => {
+                        const isSelected = selectedChoices.includes(choice.id);
+                        let cardState =
+                          'border-[#E6D5B8] bg-[#FFFDF9] hover:border-[#D97706] hover:-translate-y-0.5';
+                        let statusLabel = isSelected ? 'Di Wadah' : 'Pilih';
+                        let statusClass = 'text-[#8D6E63]';
+
+                        if (materialsChecked) {
+                          if (isSelected && choice.isCorrect) {
+                            cardState = 'border-[#16A34A] bg-[#DCFCE7]';
+                            statusLabel = 'Bahan Resep';
+                            statusClass = 'text-[#15803D]';
+                          } else if (isSelected && !choice.isCorrect) {
+                            cardState = 'border-[#DC2626] bg-[#FEE2E2]';
+                            statusLabel = 'Pengecoh';
+                            statusClass = 'text-[#B91C1C]';
+                          } else if (!isSelected && choice.isCorrect) {
+                            cardState = 'border-[#F59E0B] border-dashed bg-[#FEF3C7]/70';
+                            statusLabel = 'Terlewat';
+                            statusClass = 'text-[#B45309]';
+                          } else {
+                            cardState = 'border-[#E6D5B8] bg-[#FFFDF9] opacity-70';
+                            statusLabel = 'Bukan Resep';
+                            statusClass = 'text-[#8D6E63]';
+                          }
+                        } else if (isSelected) {
+                          cardState =
+                            'border-[#D97706] bg-[#FEF3C7] -translate-y-0.5 shadow-xs';
+                          statusClass = 'text-[#B45309]';
+                        }
+
+                        return (
+                          <button
+                            key={choice.id}
+                            type="button"
+                            onClick={() => handleToggleChoice(choice.id)}
+                            disabled={materialsChecked || stageCompleted}
+                            aria-pressed={isSelected}
+                            className={`rounded-2xl p-3 border-2 transition-all flex flex-col items-center text-center justify-between min-h-[148px] ${cardState} ${
+                              materialsChecked
+                                ? 'cursor-default'
+                                : 'cursor-pointer active:scale-[0.98]'
+                            }`}
+                          >
+                            <div className="w-full flex items-center justify-between gap-1 text-[10px] font-bold">
+                              <span className={statusClass}>{statusLabel}</span>
+                              {materialsChecked && isSelected && choice.isCorrect && (
+                                <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" />
+                              )}
+                              {materialsChecked && isSelected && !choice.isCorrect && (
+                                <XCircle className="w-4 h-4 text-[#B91C1C] shrink-0" />
+                              )}
+                              {!materialsChecked && isSelected && (
+                                <CheckCircle2 className="w-4 h-4 text-[#D97706] shrink-0" />
+                              )}
+                            </div>
+
+                            <div className="w-14 h-14 my-1 rounded-xl bg-white border border-[#E6D5B8] flex items-center justify-center shrink-0">
+                              <IngredientIcon type={choice.iconType} className="w-10 h-10" />
+                            </div>
+
+                            <div>
+                              <div className="font-bold text-xs sm:text-[13px] text-[#3E2723] leading-snug">
+                                {choice.name}
+                              </div>
+                              <div className="text-[11px] text-[#8D6E63] font-mono-tabular mt-0.5">
+                                {choice.amount}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Wadah Bahan (4 kolom) */}
+                  <aside className="lg:col-span-4 bg-[#FFF9ED] rounded-2xl border-2 border-[#E6D5B8] p-4 space-y-4">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#E6D5B8] pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <ShoppingBasket className="w-5 h-5 text-[#D97706] shrink-0" />
                         <div>
-                          <div className="font-bold text-sm text-[#3E2723]">
-                            {choice.name}
+                          <h3 className="text-sm font-bold text-[#3E2723]">Wadah Bahan</h3>
+                          <p className="text-[11px] text-[#795548]">
+                            Target: {totalCorrect} bahan resep
+                          </p>
+                        </div>
+                      </div>
+                      <span className="font-mono-tabular font-bold text-base text-[#B45309]">
+                        {selectedChoices.length}/{totalCorrect}
+                      </span>
+                    </div>
+
+                    {selectedChoices.length === 0 ? (
+                      <div className="bg-[#FFFDF9] border-2 border-dashed border-[#D6C1A0] rounded-xl p-5 text-center space-y-2">
+                        <ShoppingBasket className="w-9 h-9 text-[#C8B296] mx-auto" />
+                        <p className="text-xs font-bold text-[#6D4C41]">Wadah masih kosong</p>
+                        <p className="text-[11px] text-[#8D6E63] leading-relaxed">
+                          Sentuh kartu bahan di meja kiri untuk memasukkannya ke wadah.
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                        {materialEvaluation.selectedItems.map((item) => (
+                          <div
+                            key={item.id}
+                            className={`flex items-center justify-between gap-2 border-2 rounded-xl px-2.5 py-2 ${
+                              materialsChecked
+                                ? item.isCorrect
+                                  ? 'bg-[#F0FDF4] border-[#86EFAC]'
+                                  : 'bg-[#FEF2F2] border-[#FCA5A5]'
+                                : 'bg-[#FFFDF9] border-[#E6D5B8]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <IngredientIcon
+                                type={item.iconType}
+                                className="w-8 h-8 shrink-0"
+                              />
+                              <div className="min-w-0">
+                                <div className="text-xs font-bold text-[#3E2723] truncate">
+                                  {item.name}
+                                </div>
+                                <div className="text-[10px] text-[#795548] font-mono-tabular truncate">
+                                  {item.amount}
+                                </div>
+                                {materialsChecked && (
+                                  <div
+                                    className={`text-[10px] font-bold ${
+                                      item.isCorrect
+                                        ? 'text-[#15803D]'
+                                        : 'text-[#B91C1C]'
+                                    }`}
+                                  >
+                                    {item.isCorrect ? 'Bahan Resep (Benar)' : 'Bahan Pengecoh (Salah)'}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            {!materialsChecked && (
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveChoice(item.id)}
+                                className="p-1.5 rounded-lg text-[#B91C1C] hover:bg-[#FEE2E2] transition-colors cursor-pointer shrink-0"
+                                aria-label={`Batalkan ${item.name}`}
+                                title="Batalkan bahan ini"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            )}
                           </div>
-                          <div className="text-xs text-[#8D6E63] font-mono-tabular mt-0.5">
-                            Takaran: {choice.amount}
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="pt-1 space-y-2">
+                      {!materialsChecked ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={handleVerifyMultiChoice}
+                            disabled={selectedChoices.length === 0 || stageCompleted}
+                            className={`w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all whitespace-nowrap ${
+                              selectedChoices.length > 0
+                                ? 'bg-[#D97706] hover:bg-[#B45309] active:scale-[0.98] text-white cursor-pointer'
+                                : 'bg-[#E6D5B8] text-[#8D6E63] cursor-not-allowed'
+                            }`}
+                          >
+                            <CheckCircle2 className="w-4 h-4" />
+                            Periksa Bahan ({selectedChoices.length})
+                          </button>
+                          {selectedChoices.length > 0 && (
+                            <button
+                              type="button"
+                              onClick={handleClearChoices}
+                              className="w-full py-2.5 px-4 rounded-xl border border-[#D6C1A0] bg-white hover:bg-[#FEF3C7] text-[#5D4037] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              Kosongkan Wadah
+                            </button>
+                          )}
+                        </>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={handleEditMaterialSelection}
+                            disabled={stageCompleted}
+                            className="w-full py-2.5 px-4 rounded-xl border border-[#D6C1A0] bg-white hover:bg-[#FEF3C7] text-[#5D4037] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            Ubah Pilihan Bahan
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleContinueMaterialStage}
+                            disabled={stageCompleted}
+                            className="w-full py-3 px-4 rounded-xl bg-[#15803D] hover:bg-[#166534] active:scale-[0.98] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                          >
+                            <span>Lanjut ke Tahap {currentStageIdx + 2}</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </aside>
+                </div>
+
+                {/* Panel Hasil Pemeriksaan Bahan */}
+                {materialsChecked && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="rounded-2xl border-2 border-[#E6D5B8] bg-[#FFFDF9] p-4 sm:p-5 space-y-4"
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#F3E8D6] pb-3">
+                      <div className="flex items-start gap-3">
+                        {materialEvaluation.isPerfect ? (
+                          <Sparkles className="w-7 h-7 text-[#D97706] shrink-0 mt-0.5" />
+                        ) : (
+                          <HelpCircle className="w-7 h-7 text-[#B45309] shrink-0 mt-0.5" />
+                        )}
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold text-[#3E2723]">
+                            {materialEvaluation.isPerfect
+                              ? `Sempurna! Semua ${materialEvaluation.correctSelected.length} Bahan Resep Tepat!`
+                              : 'Hasil Pemeriksaan Wadah Bahan'}
+                          </h3>
+                          <div className="text-xs text-[#6D4C41] mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                            <span>
+                              Bahan benar:{' '}
+                              <strong>
+                                {materialEvaluation.correctSelected.length}/{totalCorrect}
+                              </strong>
+                            </span>
+                            <span>
+                              Bahan pengecoh:{' '}
+                              <strong>{materialEvaluation.wrongSelected.length}</strong>
+                            </span>
+                            <span>
+                              Bahan resep terlewat:{' '}
+                              <strong>{materialEvaluation.missedCorrect.length}</strong>
+                            </span>
                           </div>
                         </div>
                       </div>
                       <div
-                        className={`w-6 h-6 rounded-full border-2 flex items-center justify-center text-xs font-bold ${
-                          isSelected
-                            ? 'border-[#D97706] bg-[#D97706] text-white'
-                            : 'border-[#C8B296] bg-white'
+                        className={`shrink-0 px-3 py-2 rounded-xl border text-xs font-bold ${
+                          materialEvaluation.isPerfect
+                            ? 'bg-[#DCFCE7] border-[#16A34A] text-[#14532D]'
+                            : 'bg-[#FEF3C7] border-[#F59E0B] text-[#92400E]'
                         }`}
                       >
-                        {isSelected ? '✓' : ''}
+                        {materialEvaluation.isPerfect
+                          ? 'Tanpa pengurangan poin'
+                          : `Pengurangan jika lanjut: -${materialEvaluation.penalty} poin`}
                       </div>
-                    </button>
-                  );
-                })}
-              </div>
+                    </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-                <span className="text-xs font-semibold text-[#6D4C41] font-mono-tabular">
-                  Dimasukkan: {selectedChoices.length} / {currentStage.requiredSelectCount || currentStage.choices?.filter(c=>c.isCorrect).length} bahan resep
-                </span>
-                <button
-                  type="button"
-                  onClick={handleVerifyMultiChoice}
-                  disabled={stageCompleted}
-                  className="px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] disabled:opacity-50 text-white font-bold text-sm transition-colors cursor-pointer"
-                >
-                  Masukkan Semua Bahan
-                </button>
+                    <p className="text-[11px] text-[#795548] -mt-1">
+                      Aturan pengurangan: setiap bahan pengecoh -5 poin dan setiap bahan resep
+                      yang terlewat -3 poin.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <h4 className="text-xs font-bold text-[#5D4037]">
+                          Bahan yang Kamu Pilih ({materialEvaluation.selectedItems.length})
+                        </h4>
+                        <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                          {materialEvaluation.selectedItems.map((item) => (
+                            <div
+                              key={item.id}
+                              className={`p-3 rounded-xl border text-xs ${
+                                item.isCorrect
+                                  ? 'bg-[#F0FDF4] border-[#86EFAC] text-[#14532D]'
+                                  : 'bg-[#FEF2F2] border-[#FCA5A5] text-[#7F1D1D]'
+                              }`}
+                            >
+                              <div className="font-bold flex items-start justify-between gap-2">
+                                <span>
+                                  {item.name}{' '}
+                                  <span className="font-normal opacity-80">
+                                    ({item.amount})
+                                  </span>
+                                </span>
+                                <span className="shrink-0">
+                                  {item.isCorrect ? 'BENAR' : 'SALAH (PENGECOH)'}
+                                </span>
+                              </div>
+                              {item.roleExplanation && (
+                                <p className="mt-1 text-[11px] leading-relaxed opacity-90">
+                                  {item.roleExplanation}
+                                </p>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="text-xs font-bold text-[#5D4037]">
+                          {materialEvaluation.missedCorrect.length === 0
+                            ? 'Semua Bahan Resep Sudah Lengkap!'
+                            : `Bahan Resep yang Belum Kamu Pilih (${materialEvaluation.missedCorrect.length})`}
+                        </h4>
+                        {materialEvaluation.missedCorrect.length === 0 ? (
+                          <div className="p-3 rounded-xl bg-[#FEF3C7] border border-[#F59E0B] text-xs text-[#78350F] leading-relaxed">
+                            Kamu berhasil mengenali seluruh bahan asli resep {cake.name} dan
+                            tidak terkecoh bahan lain.
+                          </div>
+                        ) : (
+                          <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+                            {materialEvaluation.missedCorrect.map((item) => (
+                              <div
+                                key={item.id}
+                                className="p-3 rounded-xl border bg-[#FFFBEB] border-[#FCD34D] text-[#78350F] text-xs"
+                              >
+                                <div className="font-bold">
+                                  {item.name}{' '}
+                                  <span className="font-normal opacity-80">
+                                    ({item.amount})
+                                  </span>
+                                </div>
+                                {item.roleExplanation && (
+                                  <p className="mt-1 text-[11px] leading-relaxed opacity-90">
+                                    {item.roleExplanation}
+                                  </p>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* ==============================================================
               MINI-GAME 2: DRAG AND DROP INGREDIENTS INTO BOWL/POT
@@ -751,7 +1145,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
               {/* Left: Draggable / Tappable Ingredients Tray */}
               <div className="md:col-span-6 space-y-2.5">
                 <div className="text-xs font-bold text-[#6D4C41] mb-1">
-                  Meja Bahan (semua bahan resep — seret semua ke wadah):
+                  Meja Bahan (semua bahan resep, seret semua ke wadah):
                 </div>
                 {shuffledDragItems.map((item) => {
                   const isAdded = droppedItemIds.includes(item.id);

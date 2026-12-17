@@ -11,6 +11,7 @@ export interface IngredientChoice {
   amount: string;
   isCorrect: boolean;
   iconType: 'flour' | 'coconut' | 'sugar' | 'egg' | 'spice' | 'liquid' | 'leaf' | 'butter' | 'fruit' | 'meat';
+  roleExplanation?: string;
 }
 
 export interface DragItem {
@@ -82,7 +83,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'roti-jala',
     name: 'Roti Jala & Kuah Kari Ayam',
     region: 'Aceh & Sumatera Utara',
-    yieldText: 'Â±12â€“15 lembar roti jala & 1 mangkuk kari',
+    yieldText: '±12-15 lembar roti jala & 1 mangkuk kari',
     difficulty: 'Sedang',
     timeLimitSeconds: 150,
     shortDesc: 'Roti tipis berbentuk jaring lentur berwarna kuning kunyit yang disajikan hangat bersama kuah kari ayam kaya rempah Nusantara.',
@@ -124,15 +125,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'rj-1',
         title: 'Tahap 1: Masukkan Bahan Kering Roti Jala',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 bahan kering (Bahan 1) sesuai resep Roti Jala ke wadah persiapan!',
+        instruction: 'Pilih 4 bahan kering (Bahan 1) yang tepat untuk Roti Jala dan masukkan ke wadah persiapan. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Ingat! Roti Jala menggunakan tepung terigu protein sedang, sedikit tapioka untuk kelenturan, garam, dan kunyit bubuk.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Tepung Terigu Protein Sedang', amount: '250 gr', isCorrect: true, iconType: 'flour' },
-          { id: 'c2', name: 'Tepung Tapioka', amount: '2 sdt', isCorrect: true, iconType: 'flour' },
-          { id: 'c3', name: 'Kunyit Bubuk', amount: '1/2 sdt', isCorrect: true, iconType: 'spice' },
-          { id: 'c4', name: 'Garam Halus', amount: '3/4 sdt', isCorrect: true, iconType: 'spice' }
+          { id: 'c1', name: 'Tepung Terigu Protein Sedang', amount: '250 gr', isCorrect: true, iconType: 'flour', roleExplanation: 'Bahan utama pembentuk kerangka Roti Jala yang lentur dan tidak mudah sobek.' },
+          { id: 'c2', name: 'Tepung Tapioka', amount: '2 sdt', isCorrect: true, iconType: 'flour', roleExplanation: 'Menambah kelenturan dan tekstur kenyal halus pada Roti Jala.' },
+          { id: 'c3', name: 'Kunyit Bubuk', amount: '1/2 sdt', isCorrect: true, iconType: 'spice', roleExplanation: 'Memberi warna kuning keemasan khas dan aroma hangat pada Roti Jala.' },
+          { id: 'c4', name: 'Garam Halus', amount: '3/4 sdt', isCorrect: true, iconType: 'spice', roleExplanation: 'Menyeimbangkan rasa gurih pada adonan Roti Jala.' },
+          { id: 'c5', name: 'Baking Soda', amount: '2 sdt', isCorrect: false, iconType: 'spice', roleExplanation: 'Bukan bahan Roti Jala. Adonan Roti Jala tidak memakai pengembang karena dicetak tipis di pan.' },
+          { id: 'c6', name: 'Kelapa Parut Muda', amount: '300 gr', isCorrect: false, iconType: 'coconut', roleExplanation: 'Bukan bahan Roti Jala. Hidangan ini memakai santan cair, bukan kelapa parut.' },
+          { id: 'c7', name: 'Keju Cheddar Parut', amount: '150 gr', isCorrect: false, iconType: 'butter', roleExplanation: 'Bukan bahan Roti Jala maupun kuah kari ayam.' },
+          { id: 'c8', name: 'Selai Nanas', amount: '200 gr', isCorrect: false, iconType: 'fruit', roleExplanation: 'Selai nanas adalah isian kue Baytat, bukan bagian resep Roti Jala.' }
         ]
       },
       {
@@ -195,7 +200,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'timpan-aceh',
     name: 'Timpan Aceh Isi Srikaya',
     region: 'Aceh & Sumatera Utara',
-    yieldText: 'Â±15â€“18 bungkus daun pisang',
+    yieldText: '±15-18 bungkus daun pisang',
     difficulty: 'Mahir',
     timeLimitSeconds: 160,
     shortDesc: 'Kue basah tradisional kebanggaan Aceh berbahan puree labu kuning dan tepung ketan dengan isian selai srikaya pandan beraroma jintan.',
@@ -236,15 +241,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'ta-1',
         title: 'Tahap 1: Masukkan Bahan Kulit & Isian Srikaya Aceh',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 bahan autentik resep Kulit Timpan Labu dan Isian Srikaya Aceh ke wadah!',
+        instruction: 'Pilih 4 bahan asli Kulit Timpan Labu dan Isian Srikaya Aceh untuk dimasukkan ke wadah. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Ciri khas Timpan Aceh adalah kulit dari labu kuning + tepung ketan, serta isian srikaya pandan dengan sejumput jintan.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Labu Kuning (Puree)', amount: '300 gr', isCorrect: true, iconType: 'fruit' },
-          { id: 'c2', name: 'Tepung Ketan', amount: '300 gr', isCorrect: true, iconType: 'flour' },
-          { id: 'c3', name: 'Telur & Jus Daun Pandan', amount: '250 ml + 5 helai', isCorrect: true, iconType: 'egg' },
-          { id: 'c4', name: 'Sejumput Jintan & Santan Kental', amount: '190 ml', isCorrect: true, iconType: 'spice' }
+          { id: 'c1', name: 'Labu Kuning (Puree)', amount: '300 gr', isCorrect: true, iconType: 'fruit', roleExplanation: 'Bahan utama kulit Timpan Aceh yang memberi warna oranye alami dan tekstur lembut.' },
+          { id: 'c2', name: 'Tepung Ketan', amount: '300 gr', isCorrect: true, iconType: 'flour', roleExplanation: 'Membentuk kulit Timpan yang kenyal dan lembut setelah dikukus.' },
+          { id: 'c3', name: 'Telur & Jus Daun Pandan', amount: '250 ml + 5 helai', isCorrect: true, iconType: 'egg', roleExplanation: 'Telur dan pandan adalah bahan utama isian srikaya yang legit dan harum.' },
+          { id: 'c4', name: 'Sejumput Jintan & Santan Kental', amount: '190 ml', isCorrect: true, iconType: 'spice', roleExplanation: 'Jintan adalah ciri khas srikaya Aceh, sedangkan santan kental memberi rasa gurih.' },
+          { id: 'c5', name: 'Keju Cheddar Parut', amount: '150 gr', isCorrect: false, iconType: 'butter', roleExplanation: 'Bukan bahan Timpan Aceh. Rasa gurihnya berasal dari santan kental.' },
+          { id: 'c6', name: 'Tepung Sagu Tani', amount: '250 gr', isCorrect: false, iconType: 'flour', roleExplanation: 'Bukan bahan Timpan Aceh. Kulit Timpan memakai tepung ketan, bukan tepung sagu.' },
+          { id: 'c7', name: 'Baking Powder', amount: '1 sdt', isCorrect: false, iconType: 'spice', roleExplanation: 'Timpan tidak memakai baking powder. Tekstur kenyalnya berasal dari tepung ketan dan labu.' },
+          { id: 'c8', name: 'Susu Kental Manis', amount: '100 ml', isCorrect: false, iconType: 'liquid', roleExplanation: 'Isian srikaya dibuat dari telur, gula, santan, dan pandan, bukan susu kental manis.' }
         ]
       },
       {
@@ -307,7 +316,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'kue-rangi',
     name: 'Kue Rangi Saus Gula Merah',
     region: 'Jawa Barat & DKI Jakarta',
-    yieldText: 'Â±15â€“20 kue kecil',
+    yieldText: '±15-20 kue kecil',
     difficulty: 'Mudah',
     timeLimitSeconds: 135,
     shortDesc: 'Kue tradisional khas Betawi berbahan kelapa parut agak muda dan tepung sagu/tapioka yang dipanggang di cetakan khusus, disiram saus gula merah kental.',
@@ -347,15 +356,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'kr-1',
         title: 'Tahap 1: Masukkan Bahan Utama Adonan Kue Rangi',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 bahan adonan Kue Rangi sesuai resep ke wadah!',
+        instruction: 'Pilih 4 bahan adonan Kue Rangi yang tepat untuk dimasukkan ke wadah. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Ingat! Kue Rangi menggunakan tepung sagu/tapioka 150 g dan kelapa parut 300 g tanpa tambahan santan cair.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Tepung Sagu / Tapioka', amount: '150 g', isCorrect: true, iconType: 'flour' },
-          { id: 'c2', name: 'Kelapa Parut Agak Muda', amount: '300 g', isCorrect: true, iconType: 'coconut' },
-          { id: 'c3', name: 'Gula Pasir', amount: '70 gr', isCorrect: true, iconType: 'sugar' },
-          { id: 'c4', name: 'Garam & Vanili Bubuk', amount: '1/2 sdt & 1/4 sdt', isCorrect: true, iconType: 'spice' }
+          { id: 'c1', name: 'Tepung Sagu / Tapioka', amount: '150 g', isCorrect: true, iconType: 'flour', roleExplanation: 'Memberi tekstur renyah di luar dan kenyal di dalam pada Kue Rangi.' },
+          { id: 'c2', name: 'Kelapa Parut Agak Muda', amount: '300 g', isCorrect: true, iconType: 'coconut', roleExplanation: 'Bahan utama yang memberi aroma dan tekstur khas Kue Rangi.' },
+          { id: 'c3', name: 'Gula Pasir', amount: '70 gr', isCorrect: true, iconType: 'sugar', roleExplanation: 'Memberi rasa manis yang seimbang dengan saus gula merah.' },
+          { id: 'c4', name: 'Garam & Vanili Bubuk', amount: '1/2 sdt & 1/4 sdt', isCorrect: true, iconType: 'spice', roleExplanation: 'Garam menyeimbangkan rasa manis dan vanili menambah aroma harum.' },
+          { id: 'c5', name: 'Santan Encer', amount: '600 ml', isCorrect: false, iconType: 'liquid', roleExplanation: 'Bukan bahan Kue Rangi. Santan encer adalah bahan utama Bandros.' },
+          { id: 'c6', name: 'Kuning Telur', amount: '4 butir', isCorrect: false, iconType: 'egg', roleExplanation: 'Bukan bahan Kue Rangi. Adonannya cukup kelapa parut, gula, dan tepung sagu.' },
+          { id: 'c7', name: 'Keju Cheddar Parut', amount: '150 gr', isCorrect: false, iconType: 'butter', roleExplanation: 'Keju adalah topping Bandros, bukan bahan Kue Rangi.' },
+          { id: 'c8', name: 'Pasta Pandan', amount: '1 sdt', isCorrect: false, iconType: 'leaf', roleExplanation: 'Kue Rangi memakai daun pandan saat merebus saus, bukan pasta pandan di adonan.' }
         ]
       },
       {
@@ -418,7 +431,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'bandros-keju',
     name: 'Bandros Topping Keju',
     region: 'Jawa Barat (Priangan)',
-    yieldText: 'Â±12â€“16 buah kecil',
+    yieldText: '±12-16 buah kecil',
     difficulty: 'Mudah',
     timeLimitSeconds: 140,
     shortDesc: 'Kue tradisional khas Sunda berbahan tepung beras, kelapa parut muda, dan santan encer yang dimasak dalam cetakan cekung beroles margarin dengan taburan keju.',
@@ -458,15 +471,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'bk-1',
         title: 'Tahap 1: Masukkan Komposisi Bahan Bandros Priangan',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 bahan utama adonan Bandros sesuai resep ke wadah!',
+        instruction: 'Pilih 4 bahan utama adonan Bandros yang tepat untuk dimasukkan ke wadah. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Bandros menggunakan kombinasi 200 gr tepung beras, 2 sdm tepung terigu, kelapa parut muda, dan 600 ml santan encer.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Tepung Beras & Tepung Terigu', amount: '200 gr + 2 sdm', isCorrect: true, iconType: 'flour' },
-          { id: 'c2', name: 'Kelapa Parut Muda', amount: '300 gr', isCorrect: true, iconType: 'coconut' },
-          { id: 'c3', name: 'Santan Encer', amount: '600 ml', isCorrect: true, iconType: 'liquid' },
-          { id: 'c4', name: 'Garam & Margarin Cetakan', amount: '1 sdt + olesan', isCorrect: true, iconType: 'butter' }
+          { id: 'c1', name: 'Tepung Beras & Tepung Terigu', amount: '200 gr + 2 sdm', isCorrect: true, iconType: 'flour', roleExplanation: 'Tepung beras memberi tekstur lembut dan tepung terigu membantu adonan menyatu.' },
+          { id: 'c2', name: 'Kelapa Parut Muda', amount: '300 gr', isCorrect: true, iconType: 'coconut', roleExplanation: 'Membuat Bandros gurih dengan tekstur khas.' },
+          { id: 'c3', name: 'Santan Encer', amount: '600 ml', isCorrect: true, iconType: 'liquid', roleExplanation: 'Cairan utama adonan Bandros.' },
+          { id: 'c4', name: 'Garam & Margarin Cetakan', amount: '1 sdt + olesan', isCorrect: true, iconType: 'butter', roleExplanation: 'Garam membulatkan rasa dan margarin dioleskan ke cetakan agar tidak lengket.' },
+          { id: 'c5', name: 'Pasta Pandan Hijau', amount: '2 sdm', isCorrect: false, iconType: 'leaf', roleExplanation: 'Bukan bahan Bandros. Bandros tidak memakai pasta pandan.' },
+          { id: 'c6', name: 'Labu Kuning Kukus', amount: '300 gr', isCorrect: false, iconType: 'fruit', roleExplanation: 'Labu kuning adalah bahan kulit Timpan Aceh, bukan adonan Bandros.' },
+          { id: 'c7', name: 'Tepung Sagu / Tapioka', amount: '150 g', isCorrect: false, iconType: 'flour', roleExplanation: 'Bandros berbasis tepung beras dan terigu, bukan tepung sagu seperti Kue Rangi.' },
+          { id: 'c8', name: 'Baking Soda', amount: '2 sdt', isCorrect: false, iconType: 'spice', roleExplanation: 'Adonan Bandros tidak memerlukan baking soda.' }
         ]
       },
       {
@@ -529,7 +546,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'baytat-bengkulu',
     name: 'Baytat Bengkulu',
     region: 'Bengkulu & Sumatera Bagian Selatan',
-    yieldText: '1 loyang 20Ã—20 cm (Â±16 potong)',
+    yieldText: '1 loyang 20×20 cm (±16 potong)',
     difficulty: 'Mahir',
     timeLimitSeconds: 165,
     shortDesc: 'Kue tart tradisional bangsawan Bengkulu berselimut selai nanas kayu manis dengan hiasan anyaman pita adonan bersantan yang dipanggang keemasan.',
@@ -558,9 +575,9 @@ export const CAKES_DATA: CakeRecipe[] = [
     procedureSummary: [
       'Masak nanas halus tanpa air bersama garam, kayu manis, dan daun pandan hingga air menyusut. Tambahkan gula, masak hingga kuning kecokelatan & kental.',
       'Kocok kuning telur dan gula dengan whisker sampai putih. Masukkan margarin, garam, baking soda, dan vanili, kocok sampai kaku.',
-      'Tambahkan santan kental sambil diaduk, lalu masukkan tepung terigu dengan spatula hingga bertekstur kaku lembut seperti kue kering. Diamkan 40â€“60 menit.',
+      'Tambahkan santan kental sambil diaduk, lalu masukkan tepung terigu dengan spatula hingga bertekstur kaku lembut seperti kue kering. Diamkan 40-60 menit.',
       'Tekan 2/3 adonan di loyang beralas kertas roti, tusuk-tusuk dengan garpu, ratakan selai nanas, dan tutup dengan hiasan pita/anyaman dari sisa adonan.',
-      'Panggang suhu 160Â°C selama 30 menit, keluarkan dan oles kuning telur, lalu panggang lagi 160Â°C selama 20â€“30 menit hingga matang keemasan.'
+      'Panggang suhu 160°C selama 30 menit, keluarkan dan oles kuning telur, lalu panggang lagi 160°C selama 20-30 menit hingga matang keemasan.'
     ],
     successIndicator: 'Permukaan keemasan, bentuk kokoh, tekstur empuk-remah, selai nanas tersebar rata dan tidak terlalu basah.',
     practicalTip: 'Jika adonan terlalu lembek, dinginkan 15 menit. Jangan menambah tepung berlebihan karena membuat kue keras. Tusuk dasar adonan dengan garpu agar tidak menggelembung.',
@@ -569,15 +586,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'bb-1',
         title: 'Tahap 1: Masukkan Bahan Dough & Selai Nanas Baytat',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 kelompok bahan resep Kue Baytat Bengkulu ke wadah persiapan!',
+        instruction: 'Pilih 4 kelompok bahan resep Kue Baytat Bengkulu yang tepat untuk dimasukkan ke wadah. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Dough Baytat memakai santan kental, kuning telur, margarin, dan baking soda; olesannya diberi 1 tetes perisa pisang!',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Tepung Terigu, Gula & Santan Kental', amount: '1 kg + 300 gr + 500 ml', isCorrect: true, iconType: 'flour' },
-          { id: 'c2', name: 'Margarin, 4 Kuning Telur & Baking Soda', amount: '250 g + 4 btr + 2 sdt', isCorrect: true, iconType: 'egg' },
-          { id: 'c3', name: 'Nanas Halus, Kayu Manis & Pandan', amount: '400 gr + rempah', isCorrect: true, iconType: 'fruit' },
-          { id: 'c4', name: 'Olesan Kuning Telur + Perisa Pisang', amount: '1 btr + 1 tetes', isCorrect: true, iconType: 'liquid' }
+          { id: 'c1', name: 'Tepung Terigu, Gula & Santan Kental', amount: '1 kg + 300 gr + 500 ml', isCorrect: true, iconType: 'flour', roleExplanation: 'Bahan utama dough Baytat yang membentuk tekstur empuk-remah.' },
+          { id: 'c2', name: 'Margarin, 4 Kuning Telur & Baking Soda', amount: '250 g + 4 btr + 2 sdt', isCorrect: true, iconType: 'egg', roleExplanation: 'Margarin dan kuning telur membuat dough kaya dan lembut, baking soda membantu mengembangkan.' },
+          { id: 'c3', name: 'Nanas Halus, Kayu Manis & Pandan', amount: '400 gr + rempah', isCorrect: true, iconType: 'fruit', roleExplanation: 'Campuran ini dimasak menjadi selai nanas beraroma kayu manis dan pandan.' },
+          { id: 'c4', name: 'Olesan Kuning Telur + Perisa Pisang', amount: '1 btr + 1 tetes', isCorrect: true, iconType: 'liquid', roleExplanation: 'Olesan kuning telur membuat permukaan Baytat mengilap keemasan, perisa pisang adalah ciri khasnya.' },
+          { id: 'c5', name: 'Tepung Ketan & Labu Kuning', amount: '300 gr', isCorrect: false, iconType: 'flour', roleExplanation: 'Bukan bahan Baytat. Tepung ketan dan labu kuning adalah bahan Timpan Aceh.' },
+          { id: 'c6', name: 'Ayam Potong & Bunga Lawang', amount: '500 gr', isCorrect: false, iconType: 'meat', roleExplanation: 'Ayam dan bunga lawang dipakai untuk kuah kari Roti Jala, bukan Kue Baytat.' },
+          { id: 'c7', name: 'Keju Cheddar Parut', amount: '150 gr', isCorrect: false, iconType: 'butter', roleExplanation: 'Baytat tidak memakai keju. Topping keju adalah ciri Bandros.' },
+          { id: 'c8', name: 'Kelapa Parut Kasar', amount: '300 gr', isCorrect: false, iconType: 'coconut', roleExplanation: 'Baytat memakai santan kental, bukan kelapa parut kasar.' }
         ]
       },
       {
@@ -611,20 +632,20 @@ export const CAKES_DATA: CakeRecipe[] = [
         title: 'Tahap 4: Urutkan Pembentukan & Pemanggangan Bertahap',
         type: 'SEQUENCING',
         instruction: 'Susun langkah pembentukan adonan Baytat di loyang hingga pemanggangan dua tahap!',
-        chefTip: 'Adonan wajib didiamkan 40â€“60 menit, ditusuk garpu, dan dipanggang 2 tahap dengan olesan kuning telur di tengah.',
+        chefTip: 'Adonan wajib didiamkan 40-60 menit, ditusuk garpu, dan dipanggang 2 tahap dengan olesan kuning telur di tengah.',
         vesselType: 'oven',
         sequenceItems: [
           { id: 's1', text: 'Diamkan adonan dough yang sudah kalis selama 40 menit s.d. 1 jam dalam wadah tertutup.', correctOrder: 1 },
           { id: 's2', text: 'Tekan 2/3 adonan sebagai dasar di loyang beralas kertas roti, lalu tusuk-tusuk permukaannya dengan garpu.', correctOrder: 2 },
           { id: 's3', text: 'Ratakan selai nanas di atasnya, lalu tutup dengan sisa adonan yang dibentuk pita/anyaman keranjang.', correctOrder: 3 },
-          { id: 's4', text: 'Panggang 160Â°C selama 30 menit, keluarkan untuk dioles kuning telur, lalu panggang lagi 20â€“30 menit hingga keemasan.', correctOrder: 4 }
+          { id: 's4', text: 'Panggang 160°C selama 30 menit, keluarkan untuk dioles kuning telur, lalu panggang lagi 20-30 menit hingga keemasan.', correctOrder: 4 }
         ]
       },
       {
         id: 'bb-5',
-        title: 'Tahap 5: Panggang Suhu 160Â°C Hingga Keemasan',
+        title: 'Tahap 5: Panggang Suhu 160°C Hingga Keemasan',
         type: 'TIMING_TAP',
-        instruction: 'Pantau suhu oven 160Â°C! Tekan "KELUARKAN LOYANG BAYTAT" tepat di Zona Hijau saat permukaan kuning keemasan!',
+        instruction: 'Pantau suhu oven 160°C! Tekan "KELUARKAN LOYANG BAYTAT" tepat di Zona Hijau saat permukaan kuning keemasan!',
         chefTip: 'Keluarkan loyang tepat waktu agar tekstur Baytat empuk-remah dan selai nanas tidak gosong.',
         vesselType: 'oven',
         timingActionLabel: 'KELUARKAN BAYTAT DARI OVEN!',
@@ -639,7 +660,7 @@ export const CAKES_DATA: CakeRecipe[] = [
     id: 'kue-jongkong',
     name: 'Kue Jongkong Lapis Gula Merah',
     region: 'Bangka Belitung & Sumatera',
-    yieldText: 'Â±10 cup kecil',
+    yieldText: '±10 cup kecil',
     difficulty: 'Sedang',
     timeLimitSeconds: 150,
     shortDesc: 'Puding bubur sumsum tradisional tiga lapis dalam cup: lapisan hijau pandan yang lembut silky, lapisan putih santan gurih, dan saus gula aren murni.',
@@ -677,15 +698,19 @@ export const CAKES_DATA: CakeRecipe[] = [
         id: 'kj-1',
         title: 'Tahap 1: Masukkan Bahan Tiga Lapisan Kue Jongkong',
         type: 'MULTI_CHOICE',
-        instruction: 'Masukkan semua 4 bahan utama pembentuk 3 lapisan Kue Jongkong Lapis Gula Merah!',
+        instruction: 'Pilih 4 bahan utama pembentuk tiga lapisan Kue Jongkong Lapis Gula Merah untuk dimasukkan ke wadah. Hati-hati, ada bahan pengecoh!',
         chefTip: 'Kue Jongkong memadukan tepung beras + sedikit tapioka agar teksturnya lembut silky, ditambah pasta pandan, santan, dan gula aren.',
         vesselType: 'bowl',
         requiredSelectCount: 4,
         choices: [
-          { id: 'c1', name: 'Tepung Beras & Tepung Tapioka', amount: '75g/80g + 15g/30g', isCorrect: true, iconType: 'flour' },
-          { id: 'c2', name: 'Santan Kental & Air', amount: '200 g + 600 g', isCorrect: true, iconType: 'liquid' },
-          { id: 'c3', name: 'Pasta Pandan & Daun Pandan', amount: '1 sdt + 1 lembar', isCorrect: true, iconType: 'leaf' },
-          { id: 'c4', name: 'Gula Aren Iris', amount: '250 g', isCorrect: true, iconType: 'sugar' }
+          { id: 'c1', name: 'Tepung Beras & Tepung Tapioka', amount: '75g/80g + 15g/30g', isCorrect: true, iconType: 'flour', roleExplanation: 'Kombinasi tepung beras dan sedikit tapioka menghasilkan lapisan lembut silky.' },
+          { id: 'c2', name: 'Santan Kental & Air', amount: '200 g + 600 g', isCorrect: true, iconType: 'liquid', roleExplanation: 'Santan kental memberi rasa gurih, air menjadi bahan cair lapisan.' },
+          { id: 'c3', name: 'Pasta Pandan & Daun Pandan', amount: '1 sdt + 1 lembar', isCorrect: true, iconType: 'leaf', roleExplanation: 'Pewarna dan aroma lapisan hijau khas Kue Jongkong.' },
+          { id: 'c4', name: 'Gula Aren Iris', amount: '250 g', isCorrect: true, iconType: 'sugar', roleExplanation: 'Direbus menjadi saus gula merah kental yang disiram saat penyajian.' },
+          { id: 'c5', name: 'Kelapa Parut Kasar', amount: '300 gr', isCorrect: false, iconType: 'coconut', roleExplanation: 'Bukan bahan Kue Jongkong. Kue ini memakai santan, bukan kelapa parut kasar.' },
+          { id: 'c6', name: 'Selai Nanas Kayu Manis', amount: '400 gr', isCorrect: false, iconType: 'fruit', roleExplanation: 'Selai nanas adalah isian Baytat Bengkulu, bukan bagian Kue Jongkong.' },
+          { id: 'c7', name: 'Tepung Terigu Protein Sedang', amount: '250 gr', isCorrect: false, iconType: 'flour', roleExplanation: 'Kue Jongkong tidak memakai tepung terigu. Lapisannya berbasis tepung beras dan tapioka.' },
+          { id: 'c8', name: 'Baking Soda', amount: '2 sdt', isCorrect: false, iconType: 'spice', roleExplanation: 'Kue Jongkong tidak memakai baking soda.' }
         ]
       },
       {

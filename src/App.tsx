@@ -902,12 +902,12 @@ export default function App() {
               </div>
               <div className="p-3.5 rounded-xl bg-[#FFF9ED] border border-[#E6D5B8]">
                 <span className="font-bold text-[#78350F]">2. Selesaikan 5 Mini-Game Interaktif:</span>{' '}
-                Tiap kue punya tahapan unik: masukkan semua bahan resep (tampil acak) ke wadah,
-                aduk adonan dengan meteran kecepatan, masak dengan timing zona hijau seperti asli,
-                lalu susun urutan prosedur kerja.
+                Tiap kue punya tahapan unik: pilih bahan resep yang tepat (kartu tampil acak dan
+                ada bahan pengecoh) ke wadah, aduk adonan dengan meteran kecepatan, masak dengan
+                timing zona hijau seperti asli, lalu susun urutan prosedur kerja.
               </div>
               <div className="p-3.5 rounded-xl bg-[#ECFDF5] border border-[#10B981]/40">
-                <span className="font-bold text-[#065F46]">3. Sistem Penilaian (Skor 0–100):</span>
+                <span className="font-bold text-[#065F46]">3. Sistem Penilaian (Skor 0-100):</span>
                 <ul className="list-disc list-inside mt-1 space-y-1">
                   <li>Ketepatan Urutan & Bahan: 60 Poin</li>
                   <li>Presisi & Akurasi Tindakan Mini-Game: 25 Poin</li>
@@ -1007,7 +1007,7 @@ export default function App() {
       {/* Clean Quiet Footer */}
       <footer className="border-t border-[#E6D5B8] bg-[#FFFDF9] px-6 py-4 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-[#795548]">
-          <span>Traditional Cake Cooking Game — Learn, Play, Cook, and Preserve Traditional Cakes.</span>
+          <span>Traditional Cake Cooking Game: Learn, Play, Cook, and Preserve Traditional Cakes.</span>
           <span>6 Resep Autentik Kue Nusantara · Edukasi Kuliner Interaktif</span>
         </div>
       </footer>
