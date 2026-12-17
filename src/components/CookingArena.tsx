@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { motion } from 'motion/react';
 import {
   CakeRecipe,
   CookingStage,
   SequenceStepItem,
 } from '../data/cakesData';
 import {
-  CakeIllustration,
   ChefCharacter,
   IngredientIcon,
 } from './CakeIllustrations';
@@ -22,6 +22,8 @@ import {
   Volume2,
   VolumeX,
   Hand,
+  CookingPot,
+  UtensilsCrossed,
 } from 'lucide-react';
 
 export interface ScoreBreakdown {
@@ -90,7 +92,42 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
   // 5. SEQUENCING state
   const [selectedSequenceIds, setSelectedSequenceIds] = useState<string[]>([]);
 
-  const currentStage: CookingStage = cake.stages[currentStageIdx];
+  // Tahap 1 tetap memilih bahan, tapi semua bahan langsung diseret (tanpa pengecoh).
+  const playStages = useMemo(() => {
+    const first = cake.stages[0];
+    const iconColors: Record<string, string> = {
+      flour: '#FEF3C7',
+      coconut: '#F8FAFC',
+      sugar: '#FEF9C3',
+      egg: '#F59E0B',
+      spice: '#B45309',
+      liquid: '#FEFCE8',
+      leaf: '#10B981',
+      butter: '#FDE68A',
+      fruit: '#FACC15',
+      meat: '#DC2626',
+    };
+    const firstAsDrag: CookingStage = {
+      ...first,
+      id: `${first.id}-drag`,
+      type: 'DRAG_DROP',
+      instruction: `${first.instruction} Seret semua bahan di meja ke wadah — semuanya bahan resep, tanpa pengecoh.`,
+      targetContainerLabel: 'Wadah Persiapan Bahan',
+      dragItems: (first.choices || []).map((choice, i) => ({
+        id: `d-${first.id}-${i}`,
+        label: choice.name,
+        sublabel: choice.amount,
+        isRequired: true,
+        color: iconColors[choice.iconType] || '#F59E0B',
+        iconType: choice.iconType,
+      })),
+    };
+    const cookingStages = cake.stages
+      .slice(1)
+      .filter((stage) => stage.type !== 'DRAG_DROP');
+    return [firstAsDrag, ...cookingStages];
+  }, [cake.id]);
+  const currentStage: CookingStage = playStages[currentStageIdx];
 
   function shuffle<T>(arr: T[]): T[] {
     const a = [...arr];
@@ -101,17 +138,16 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     return a;
   }
 
-  // Acak urutan bahan/langkah tiap tahap
   const shuffledChoices = useMemo(
-    () => (currentStage.choices ? shuffle(currentStage.choices) : []),
+    () => (currentStage?.choices ? shuffle(currentStage.choices) : []),
     [currentStageIdx, cake.id]
   );
   const shuffledDragItems = useMemo(
-    () => (currentStage.dragItems ? shuffle(currentStage.dragItems) : []),
+    () => (currentStage?.dragItems ? shuffle(currentStage.dragItems) : []),
     [currentStageIdx, cake.id]
   );
   const shuffledSequenceItems = useMemo(
-    () => (currentStage.sequenceItems ? shuffle(currentStage.sequenceItems) : []),
+    () => (currentStage?.sequenceItems ? shuffle(currentStage.sequenceItems) : []),
     [currentStageIdx, cake.id]
   );
 
@@ -211,7 +247,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     });
 
     setTimeout(() => {
-      if (currentStageIdx + 1 < cake.stages.length) {
+      if (currentStageIdx + 1 < playStages.length) {
         setCurrentStageIdx((prev) => prev + 1);
       } else {
         soundFX.playFanfare();
@@ -259,27 +295,24 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
   const handleVerifyMultiChoice = () => {
     if (stageCompleted || !currentStage.choices) return;
-    const requiredCount = currentStage.requiredSelectCount || currentStage.choices.length;
+    const pool = shuffledChoices.length ? shuffledChoices : currentStage.choices;
+    const requiredCount = currentStage.requiredSelectCount || currentStage.choices.filter((c) => c.isCorrect).length;
     if (selectedChoices.length !== requiredCount) {
       triggerMistake(
         'material',
         2,
-        `Ups! Masukkan semua ${requiredCount} bahan resep dulu (-2 poin).`
+        `Ups! Pilih tepat ${requiredCount} bahan resep (tanpa pengecoh) (-2 poin).`
       );
       return;
     }
-    const allCorrect = selectedChoices.every((id) => {
-      const item = currentStage.choices?.find((c) => c.id === id);
-      return item?.isCorrect;
-    });
-
-    if (allCorrect) {
+    const wrong = selectedChoices.filter((id) => !pool.find((c) => c.id === id)?.isCorrect);
+    if (wrong.length === 0) {
       triggerStageSuccess('Hebat! Semua bahan resep sudah masuk lengkap dan tepat.');
     } else {
       triggerMistake(
         'material',
         5,
-        'Ups! Ada bahan yang tidak sesuai resep tradisional ini (-5 poin). Coba periksa kembali!'
+        'Ups! Ada bahan pengecoh / tidak sesuai resep (-5 poin). Coba periksa kembali!'
       );
     }
   };
@@ -289,14 +322,15 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
     if (stageCompleted || !currentStage.dragItems) return;
     if (droppedItemIds.includes(itemId)) return;
 
-    const item = currentStage.dragItems.find((d) => d.id === itemId);
+    const pool = shuffledDragItems.length ? shuffledDragItems : currentStage.dragItems;
+    const item = pool.find((d) => d.id === itemId);
     if (!item) return;
 
     if (!item.isRequired) {
       triggerMistake(
         'material',
         5,
-        `Ups! "${item.label}" bukan bahan untuk tahap ini (-5 poin).`
+        `Ups! "${item.label}" bukan bahan resep ${cake.name} (-5 poin).`
       );
       return;
     }
@@ -310,9 +344,10 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
       text: `${item.label} (${item.sublabel}) berhasil dimasukkan ke wadah!`,
     });
 
-    const requiredTotal = currentStage.dragItems.filter((d) => d.isRequired).length;
-    if (nextDropped.length >= requiredTotal) {
-      triggerStageSuccess('Hebat! Langkah kamu tepat! Seluruh bahan telah masuk ke wadah.');
+    const requiredTotal = pool.filter((d) => d.isRequired).length;
+    const requiredDropped = nextDropped.filter((id) => pool.find((d) => d.id === id)?.isRequired).length;
+    if (requiredDropped >= requiredTotal) {
+      triggerStageSuccess('Hebat! Langkah kamu tepat! Seluruh bahan resep telah masuk ke wadah.');
     }
   };
 
@@ -459,7 +494,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
               );
             })}
             <span className="ml-2 text-xs font-semibold text-[#6D4C41] font-mono-tabular">
-              Tahap {currentStageIdx + 1}/{cake.stages.length}
+              Tahap {currentStageIdx + 1}/{playStages.length}
             </span>
           </div>
 
@@ -615,7 +650,8 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
         </aside>
 
         {/* Right Column (8 cols): Active Interactive Mini-Game Table */}
-        <section className="lg:col-span-8 bg-white rounded-2xl border border-[#E6D5B8] p-5 sm:p-7 shadow-xs">
+        <motion.section key={currentStage.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
+          className="lg:col-span-8 bg-white rounded-2xl border border-[#E6D5B8] p-5 sm:p-7 shadow-xs">
           {/* Stage Header */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#F3E8D6]">
             <div>
@@ -630,7 +666,14 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                 {currentStage.title}
               </h2>
             </div>
-            <CakeIllustration cakeId={cake.id} className="w-24 h-16 shrink-0" />
+            <motion.div
+              whileHover={{ rotate: 10, scale: 1.12 }}
+              whileTap={{ scale: 0.9 }}
+              className="shrink-0 cursor-pointer"
+              title="Dapur siap dipakai!"
+            >
+              <CookingPot className="w-10 h-10 text-[#D97706]" />
+            </motion.div>
           </div>
 
           {/* Instruction Callout */}
@@ -686,7 +729,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <span className="text-xs font-semibold text-[#6D4C41] font-mono-tabular">
-                  Dimasukkan: {selectedChoices.length} / {currentStage.requiredSelectCount || currentStage.choices.length} bahan
+                  Dimasukkan: {selectedChoices.length} / {currentStage.requiredSelectCount || currentStage.choices?.filter(c=>c.isCorrect).length} bahan resep
                 </span>
                 <button
                   type="button"
@@ -708,7 +751,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
               {/* Left: Draggable / Tappable Ingredients Tray */}
               <div className="md:col-span-6 space-y-2.5">
                 <div className="text-xs font-bold text-[#6D4C41] mb-1">
-                  Meja Bahan (Seret ke wadah atau Klik/Ketuk untuk memasukkan):
+                  Meja Bahan (semua bahan resep — seret semua ke wadah):
                 </div>
                 {shuffledDragItems.map((item) => {
                   const isAdded = droppedItemIds.includes(item.id);
@@ -747,7 +790,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
 
               {/* Right: Animated Kitchen Vessel Drop Zone */}
               <div className="md:col-span-6">
-                <div
+                <motion.div
                   onDragOver={(e) => {
                     e.preventDefault();
                     setDragOverVessel(true);
@@ -759,27 +802,33 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                     const id = e.dataTransfer.getData('text/plain');
                     if (id) handleDropIngredient(id);
                   }}
-                  className={`p-6 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center text-center min-h-[270px] transition-all ${
+                  animate={dragOverVessel ? { scale: 1.02 } : { scale: 1 }}
+                  className={`p-6 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center text-center min-h-[270px] transition-colors ${
                     dragOverVessel
-                      ? 'border-[#15803D] bg-[#DCFCE7]/40 scale-[1.01]'
+                      ? 'border-[#15803D] bg-[#DCFCE7]/40'
                       : 'border-[#D97706] bg-[#FFF9ED]'
                   }`}
                 >
                   {/* Animated Mixing Bowl / Cooking Pot SVG */}
-                  <svg viewBox="0 0 200 140" className="w-48 h-36">
+                  <motion.svg viewBox="0 0 200 140" className="w-48 h-36"
+                    animate={droppedItemIds.length > 0 ? { y: [0, -4, 0] } : {}}
+                    transition={{ duration: 0.35 }}>
                     {/* Rim */}
                     <ellipse cx="100" cy="48" rx="74" ry="18" fill="#FEF3C7" stroke="#92400E" strokeWidth="3" />
                     {/* Dropped ingredients inside bowl */}
                     {droppedItemIds.map((id, i) => {
-                      const found = currentStage.dragItems?.find((d) => d.id === id);
+                      const found = (currentStage.dragItems || []).find((d) => d.id === id) || shuffledDragItems.find((d) => d.id === id);
                       return (
-                        <ellipse
+                        <motion.ellipse
                           key={id}
                           cx={72 + (i % 3) * 26}
                           cy={50 - (i % 2) * 3}
                           rx="18"
                           ry="7"
                           fill={found?.color || '#F59E0B'}
+                          initial={{ y: -30, opacity: 0 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          transition={{ type: 'spring', stiffness: 220, damping: 14 }}
                         />
                       );
                     })}
@@ -792,16 +841,19 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                       strokeWidth="3"
                     />
                     <path d="M50 74 Q100 90 150 74" stroke="#FEF08A" strokeWidth="2.5" fill="none" />
-                  </svg>
+                    {/* cipratan kecil */}
+                    {droppedItemIds.length > 0 && <motion.circle cx="100" cy="56" r="5" fill="#FEF08A"
+                      animate={{ r: [3, 7, 3], opacity: [0.4, 0.9, 0.4] }} transition={{ duration: 0.8, repeat: Infinity }} />}
+                  </motion.svg>
 
                   <div className="text-sm font-bold text-[#3E2723] mt-2">
                     {currentStage.targetContainerLabel || 'Wadah Adonan'}
                   </div>
                   <div className="text-xs text-[#795548] mt-1 font-mono-tabular">
-                    Bahan Masuk: {droppedItemIds.length} /{' '}
-                    {currentStage.dragItems.filter((d) => d.isRequired).length}
+                    Bahan Resep Masuk: {droppedItemIds.filter((id) => (shuffledDragItems.find(d=>d.id===id)?.isRequired)).length} /{' '}
+                    {(shuffledDragItems.length ? shuffledDragItems : currentStage.dragItems).filter((d) => d.isRequired).length}
                   </div>
-                </div>
+                </motion.div>
               </div>
             </div>
           )}
@@ -813,7 +865,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
               {/* Left: Circular Interactive Mixing Bowl */}
               <div className="md:col-span-7 flex flex-col items-center">
-                <div
+                <motion.div
                   ref={bowlRef}
                   onPointerDown={() => {
                     isPointerDownRef.current = true;
@@ -829,10 +881,24 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                   onPointerMove={handleBowlPointerMove}
                   onClick={() => handleStirStep(1.0, 26)}
                   className="relative w-64 h-64 rounded-full border-8 border-[#92400E] bg-[#FEF3C7] shadow-inner flex items-center justify-center cursor-pointer select-none touch-none"
+                  animate={stirSpeed > 8 ? { rotate: [0, -1.5, 1.5, 0], y: [0, -2, 0] } : { rotate: 0, y: 0 }}
+                  transition={{ duration: 0.25, repeat: stirSpeed > 8 ? Infinity : 0 }}
                 >
+                  {/* steam/bubble saat mengaduk */}
+                  <div className="absolute -top-7 flex gap-4 pointer-events-none">
+                    {[0, 1, 2].map((i) => (
+                      <motion.span
+                        key={i}
+                        className="w-2.5 h-2.5 rounded-full bg-amber-200/80"
+                        animate={stirSpeed > 5 ? { y: [-2, -22], opacity: [0, 0.8, 0], scale: [0.7, 1.1] } : { opacity: 0 }}
+                        transition={{ duration: 1.1, repeat: stirSpeed > 5 ? Infinity : 0, delay: i * 0.25 }}
+                      />
+                    ))}
+                  </div>
+
                   {/* Dynamic Batter Color swirl */}
-                  <div
-                    className="w-52 h-52 rounded-full transition-transform duration-150 flex items-center justify-center"
+                  <motion.div
+                    className="w-52 h-52 rounded-full flex items-center justify-center"
                     style={{
                       background: `radial-gradient(circle, ${
                         currentStage.batterColorEnd || '#F59E0B'
@@ -840,31 +906,43 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
                         100,
                         Math.round((stirProgress / (currentStage.targetRotations || 10)) * 100)
                       )}%, ${currentStage.batterColorStart || '#FEF9C3'} 100%)`,
-                      transform: `rotate(${whiskAngle}deg)`,
                     }}
+                    animate={{ rotate: whiskAngle }}
+                    transition={{ type: 'spring', stiffness: 120, damping: 18 }}
                   >
                     {/* Swirl lines */}
                     <svg viewBox="0 0 120 120" className="w-40 h-40">
-                      <path
+                      <motion.path
                         d="M60 20 C85 20, 100 45, 90 70 C80 95, 45 100, 30 75 C18 55, 35 35, 55 40"
                         stroke="#78350F"
                         strokeOpacity="0.35"
                         strokeWidth="4"
                         strokeLinecap="round"
                         fill="none"
+                        animate={{ pathLength: [0.7, 1, 0.7] }}
+                        transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
                       />
                       <circle cx="60" cy="60" r="9" fill="#78350F" fillOpacity="0.25" />
                     </svg>
-                  </div>
+                    {/* gelembung adonan */}
+                    {[{x:38,y:46,d:0},{x:74,y:38,d:0.4},{x:68,y:78,d:0.8}].map((b, i) => (
+                      <motion.span key={i} className="absolute w-3 h-3 rounded-full bg-white/40"
+                        style={{ left: b.x, top: b.y }}
+                        animate={stirSpeed > 5 ? { y: [-2, -8, -2], opacity: [0.2, 0.7, 0.2] } : { opacity: 0.15 }}
+                        transition={{ duration: 0.9, repeat: Infinity, delay: b.d }} />
+                    ))}
+                  </motion.div>
 
                   {/* Center Whisk Badge */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                     <div className="px-3 py-1.5 rounded-full bg-white/90 border border-[#D97706] text-xs font-bold text-[#78350F] shadow-xs flex items-center gap-1.5">
-                      <RotateCw className="w-4 h-4 text-[#D97706]" />
+                      <motion.span animate={{ rotate: stirSpeed > 10 ? 360 : 0 }} transition={{ duration: 0.8, repeat: stirSpeed > 10 ? Infinity : 0, ease: 'linear' }}>
+                        <RotateCw className="w-4 h-4 text-[#D97706]" />
+                      </motion.span>
                       Putar / Ketuk Aduk
                     </div>
                   </div>
-                </div>
+                </motion.div>
                 <p className="text-xs text-[#6D4C41] mt-3 text-center">
                   Gerakkan kursor/jari memutar di atas mangkuk atau tekan tombol aduk di samping.
                 </p>
@@ -930,17 +1008,56 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
           {currentStage.type === 'TIMING_TAP' && (
             <div className="space-y-6">
               {/* Visual Stove / Steamer / Oven Simulation */}
-              <div className="p-6 rounded-2xl bg-[#FFF9ED] border border-[#E6D5B8] flex flex-col items-center justify-center">
+              <div className="p-6 rounded-2xl bg-[#FFF9ED] border border-[#E6D5B8] flex flex-col items-center justify-center overflow-hidden">
                 <div className="relative flex flex-col items-center">
                   {/* Rising steam */}
-                  <div className="flex gap-5 mb-1">
-                    <span className="w-2 h-5 rounded-full bg-[#D97706]/30 animate-steam-1" />
-                    <span className="w-2 h-6 rounded-full bg-[#D97706]/40 animate-steam-2" />
-                    <span className="w-2 h-5 rounded-full bg-[#D97706]/30 animate-steam-3" />
+                  <div className="flex gap-5 mb-1 h-8 items-end">
+                    {[0,1,2].map((i) => (
+                      <motion.span key={i} className="w-2.5 rounded-full bg-[#D97706]/35"
+                        animate={{ height: [10, 22, 10], y: [0, -10, -18], opacity: [0.2, 0.7, 0] }}
+                        transition={{ duration: 1.4, repeat: Infinity, delay: i * 0.35, ease: 'easeOut' }} />
+                    ))}
                   </div>
-                  <CakeIllustration cakeId={cake.id} className="w-44 h-32" />
+
+                  <motion.div
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Klik panci untuk mengetuk timing memasak"
+                    title="Klik panci untuk mengetuk timing"
+                    onClick={handleTimingTap}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        handleTimingTap();
+                      }
+                    }}
+                    whileHover={{ scale: 1.08, rotate: 2 }}
+                    whileTap={{ scale: 0.92 }}
+                    animate={stageCompleted ? { scale: [1, 1.04, 1] } : { y: [0, -3, 0], rotate: [0, -0.6, 0.6, 0] }}
+                    transition={{ duration: stageCompleted ? 0.5 : 0.9, repeat: stageCompleted ? 0 : Infinity }}
+                    className="relative w-44 flex flex-col items-center justify-center gap-2 cursor-pointer select-none"
+                  >
+                    <motion.div animate={{ rotate: [0, -8, 8, 0] }} transition={{ duration: 1.2, repeat: Infinity }}>
+                      <UtensilsCrossed className="w-8 h-8 text-[#92400E]" />
+                    </motion.div>
+                    <CookingPot className="w-16 h-16 text-[#D97706]" />
+                    <div className="text-[11px] font-bold text-[#92400E]">Masak {cake.name}</div>
+                    <div className="text-[10px] text-[#8D6E63]">Klik panci = ketuk masak</div>
+                  </motion.div>
+
+                  {/* api/kompor */}
+                  <div className="flex gap-1.5 mt-1">
+                    {[0,1,2,3,4].map((i) => (
+                      <motion.span key={i} className="w-3 h-4 rounded-b-full rounded-t-[80%] bg-gradient-to-t from-orange-500 to-yellow-300"
+                        animate={{ scaleY: [0.7, 1.2, 0.8], opacity: [0.7, 1, 0.7] }}
+                        transition={{ duration: 0.35 + i * 0.05, repeat: Infinity, delay: i * 0.07 }} />
+                    ))}
+                  </div>
+
                   <div className="flex items-center gap-1.5 mt-2 text-xs font-bold text-[#EA580C]">
-                    <Flame className="w-4 h-4 fill-[#EA580C]" />
+                    <motion.span animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 0.6, repeat: Infinity }}>
+                      <Flame className="w-4 h-4 fill-[#EA580C]" />
+                    </motion.span>
                     <span>Proses Memasak Sedang Berlangsung...</span>
                   </div>
                 </div>
@@ -1036,7 +1153,7 @@ export const CookingArena: React.FC<CookingArenaProps> = ({
               </div>
             </div>
           )}
-        </section>
+        </motion.section>
       </main>
 
       {/* Authentic Recipe Reference Modal / Drawer */}
