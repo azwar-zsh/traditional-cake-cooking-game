@@ -38,10 +38,8 @@ type ScreenState =
 
 export default function App() {
   const [screen, setScreen] = useState<ScreenState>('LANDING');
-  const [nickname, setNickname] = useState<string>(() => {
-    return localStorage.getItem('tccg_player_nickname') || '';
-  });
-  const [nicknameInput, setNicknameInput] = useState<string>(nickname);
+  const [nickname, setNickname] = useState<string>('');
+  const [nicknameInput, setNicknameInput] = useState<string>('');
   const [isNicknameModalOpen, setIsNicknameModalOpen] = useState(false);
   const [isGuideModalOpen, setIsGuideModalOpen] = useState(false);
   const [previewRecipeCake, setPreviewRecipeCake] = useState<CakeRecipe | null>(null);
@@ -57,6 +55,7 @@ export default function App() {
   });
 
   useEffect(() => {
+    localStorage.removeItem('tccg_player_nickname');
     setLeaderboard(getLeaderboardEntries());
     soundFX.playBGM();
   }, []);
@@ -71,7 +70,7 @@ export default function App() {
   const handleClickStartPlay = () => {
     soundFX.playBGM();
     soundFX.playPop(580);
-    setNicknameInput(nickname);
+    setNicknameInput('');
     setIsNicknameModalOpen(true);
   };
 
